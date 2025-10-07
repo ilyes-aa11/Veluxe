@@ -1,0 +1,69 @@
+body {
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 100px;
+}
+
+.navbar {
+    background-color: gray;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 10vh;
+}
+
+#logo {
+    padding-left: 40px;
+    font-size: 3rem;
+}
+
+#links {
+    display: flex;
+    justify-content: space-evenly;
+    padding-right: 100px;
+    width: 700px;
+    display: flex;
+    gap: 20px;
+}
+
+.main {
+    height: 90vh;
+    margin-top: 10vh;
+    background-color: red;
+    display: flex;
+    gap: 30px;
+    flex-direction: column;
+    align-items: center;
+}
+
+.services {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr 1fr 1fr;
+    gap: 50px;
+}
+
+.srv img {
+    width: 200px;
+    height: 300px;
+    object-fit: cover;
+}
+
+.srv {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    border-radius: 30px;
+    overflow: hidden;
+    transition: 0.5s;
+}
+
+.srv-btn {
+    width: 200px;
+    height: 60px;
+}

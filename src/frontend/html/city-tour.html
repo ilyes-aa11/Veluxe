@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>City Tour - Velux Hotel</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: #333;
+            line-height: 1.6;
+            background: #f5f5f5;
+        }
+
+        /* Navigation */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 3rem;
+            background: white;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo {
+            font-size: 1.2rem;
+            color: #2196F3;
+            font-weight: 600;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #555;
+            font-size: 0.95rem;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #2196F3;
+        }
+
+        .nav-links a.active {
+            color: #2196F3;
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 500px;
+            background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url("images/tour.JPG");
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: white;
+            padding: 2rem;
+        }
+        
+        .hero-icon {
+            width: 70px;
+            height: 70px;
+            background: #FF5722;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+            font-size: 2rem;
+            color: white;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 0.5rem;
+            font-weight: 400;
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            opacity: 0.95;
+        }
+
+        /* Main Content */
+        .content {
+            max-width: 1200px;
+            margin: 3rem auto;
+            padding: 0 2rem 4rem;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+        }
+
+        /* Left Column */
+        .info-section {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            height: fit-content;
+        }
+
+        .info-section h2 {
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            font-weight: 500;
+            color: #333;
+        }
+
+        .info-section p {
+            color: #666;
+            margin-bottom: 2rem;
+            line-height: 1.8;
+        }
+
+        .features-list {
+            list-style: none;
+        }
+
+        .features-list li {
+            padding: 0.7rem 0;
+            color: #555;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .features-list li::before {
+            content: '';
+            width: 8px;
+            height: 8px;
+            background: #2196F3;
+            border-radius: 50%;
+            flex-shrink: 0;
+        }
+
+        /* Right Column - Form */
+        .booking-form {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            height: fit-content;
+        }
+
+        .form-header {
+            margin-bottom: 2rem;
+        }
+
+        .form-header h2 {
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: #333;
+        }
+
+        .form-header p {
+            color: #666;
+            font-size: 0.95rem;
+        }
+
+        .form-section {
+            margin-bottom: 2rem;
+        }
+
+        .form-section h3 {
+            font-size: 1rem;
+            margin-bottom: 1.5rem;
+            font-weight: 600;
+            color: #333;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        label {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+            color: #333;
+            font-weight: 500;
+        }
+
+        label i {
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        .required {
+            color: #f44336;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        input[type="tel"],
+        input[type="date"],
+        input[type="time"],
+        textarea {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 0.95rem;
+            font-family: inherit;
+            transition: border-color 0.3s, background-color 0.3s;
+            background: #fafafa;
+        }
+
+        input:focus,
+        textarea:focus {
+            outline: none;
+            border-color: #2196F3;
+            background: white;
+        }
+
+        input::placeholder,
+        textarea::placeholder {
+            color: #999;
+        }
+
+        textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 1rem;
+            background: #2196F3;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            font-size: 1rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background 0.3s;
+            margin-bottom: 1rem;
+        }
+
+        .submit-btn:hover {
+            background: #1976D2;
+        }
+
+        .form-note {
+            text-align: center;
+            font-size: 0.85rem;
+            color: #666;
+            line-height: 1.6;
+        }
+
+        /* Error message styling */
+        .error-message {
+            color: #ef4444;
+            font-size: 0.875rem;
+            margin-top: 0.25rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 968px) {
+            .content {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+                margin-top: 2rem;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            nav {
+                flex-direction: column;
+                padding: 1rem;
+                gap: 1rem;
+            }
+
+            .nav-links {
+                flex-wrap: wrap;
+                gap: 1rem;
+                justify-content: center;
+            }
+
+            .hero {
+                height: 280px;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .hero p {
+                font-size: 1rem;
+            }
+
+            .content {
+                padding: 0 1rem 3rem;
+            }
+
+            .info-section,
+            .booking-form {
+                padding: 1.5rem;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="logo">Velux Hotel</div>
+        <ul class="nav-links">
+            <li><a href="home.html">Home</a></li>
+            <li><a href="room.html">Book Room</a></li>
+            <li><a href="dining.html">Dining</a></li>
+            <li><a href="spa.html">Spa & Wellness</a></li>
+            <li><a href="gym.html">Gym</a></li>
+            <li><a href="conf.html">Conference</a></li>
+            <li><a href="city-tour.html" class="active">City Tour</a></li>
+            <li><a href="trans.html">Transportation</a></li>
+        </ul>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-icon">
+            <i class="fas fa-map-marked-alt"></i>
+        </div>
+        <h1>Discover the City</h1>
+        <p>Immerse yourself in the vibrant culture and attractions of our beautiful city.</p>
+    </section>
+
+    <!-- Main Content -->
+    <div class="content">
+        <!-- Left Column - Information -->
+        <div class="info-section">
+            <h2>About This Service</h2>
+            <p>Explore the city's rich history, vibrant neighborhoods, and iconic landmarks with our guided tours.</p>
+
+            <h2>Features & Benefits</h2>
+            <ul class="features-list">
+                <li>Expert local guides</li>
+                <li>Customized itineraries</li>
+                <li>Small group sizes</li>
+                <li>Transportation included</li>
+                <li>Exclusive access to attractions</li>
+                <li>Flexible scheduling</li>
+            </ul>
+        </div>
+
+        <!-- Right Column - Booking Form -->
+        <div class="booking-form">
+            <div class="form-header">
+                <h2>City Tour Booking</h2>
+                <p>Schedule your guided city tour</p>
+            </div>
+
+            <form id="cityTourBookingForm">
+                <!-- Personal Information -->
+                <div class="form-section">
+                    <h3>Personal Information</h3>
+                    
+                    <div class="form-group">
+                        <label>
+                            <i class="fas fa-user"></i>
+                            Full Name <span class="required">*</span>
+                        </label>
+                        <input type="text" id="fullName" placeholder="Enter your full name">
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>
+                                <i class="fas fa-envelope"></i>
+                                Email <span class="required">*</span>
+                            </label>
+                            <input type="email" id="email" placeholder="your@email.com">
+                        </div>
+
+                        <div class="form-group">
+                            <label>
+                                <i class="fas fa-phone"></i>
+                                Phone Number <span class="required">*</span>
+                            </label>
+                            <input type="tel" id="phone" placeholder="+1 (555) 123-4567">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Booking Details -->
+                <div class="form-section">
+                    <h3>Booking Details</h3>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>
+                                <i class="fas fa-calendar"></i>
+                                Preferred Date <span class="required">*</span>
+                            </label>
+                            <input type="date" id="date">
+                        </div>
+
+                        <div class="form-group">
+                            <label>
+                                <i class="fas fa-clock"></i>
+                                Preferred Time <span class="required">*</span>
+                            </label>
+                            <input type="time" id="time">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>
+                            <i class="fas fa-comment"></i>
+                            Special Requests or Notes
+                        </label>
+                        <textarea id="notes" placeholder="Any special requirements or preferences..."></textarea>
+                    </div>
+                </div>
+
+                <!-- Submit Button -->
+                <button type="button" class="submit-btn" onclick="submitBooking()">Submit Booking Request</button>
+                
+                <p class="form-note">
+                    Your booking request will be reviewed by our team. We'll contact you within 24 hours to confirm.
+                </p>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        function submitBooking() {
+            // Get form elements
+            const fullName = document.querySelector('#fullName');
+            const email = document.querySelector('#email');
+            const phone = document.querySelector('#phone');
+            const date = document.querySelector('#date');
+            const time = document.querySelector('#time');
+            const notes = document.querySelector('#notes');
+            
+            // Clear previous error states
+            clearErrors();
+            
+            let isValid = true;
+            let errorMessages = [];
+            
+            // Validate Full Name
+            if (!fullName.value.trim()) {
+                showError(fullName, 'Full name is required');
+                errorMessages.push('Full name is required');
+                isValid = false;
+            } else if (fullName.value.trim().length < 2) {
+                showError(fullName, 'Name must be at least 2 characters');
+                errorMessages.push('Name must be at least 2 characters');
+                isValid = false;
+            }
+            
+            // Validate Email
+            if (!email.value.trim()) {
+                showError(email, 'Email is required');
+                errorMessages.push('Email is required');
+                isValid = false;
+            } else if (!isValidEmail(email.value)) {
+                showError(email, 'Please enter a valid email address');
+                errorMessages.push('Please enter a valid email address');
+                isValid = false;
+            }
+            
+            // Validate Phone
+            if (!phone.value.trim()) {
+                showError(phone, 'Phone number is required');
+                errorMessages.push('Phone number is required');
+                isValid = false;
+            } else if (!isValidPhone(phone.value)) {
+                showError(phone, 'Please enter a valid phone number');
+                errorMessages.push('Please enter a valid phone number');
+                isValid = false;
+            }
+            
+            // Validate Date
+            if (!date.value) {
+                showError(date, 'Preferred date is required');
+                errorMessages.push('Preferred date is required');
+                isValid = false;
+            } else if (!isFutureDate(date.value)) {
+                showError(date, 'Date must be today or in the future');
+                errorMessages.push('Date must be today or in the future');
+                isValid = false;
+            }
+            
+            // Validate Time
+            if (!time.value) {
+                showError(time, 'Preferred time is required');
+                errorMessages.push('Preferred time is required');
+                isValid = false;
+            }
+            
+            // If all validations pass
+            if (isValid) {
+                const bookingData = {
+                    fullName: fullName.value.trim(),
+                    email: email.value.trim(),
+                    phone: phone.value.trim(),
+                    date: date.value,
+                    time: time.value,
+                    notes: notes.value.trim()
+                };
+                
+                // Show success message
+                showSuccessMessage();
+                
+                // Log booking data (replace with actual submission logic)
+                console.log('City tour booking submitted:', bookingData);
+                
+                // Reset form after successful submission
+                setTimeout(() => {
+                    resetForm();
+                }, 2000);
+            } else {
+                // Show error summary
+                showErrorSummary(errorMessages);
+            }
+            
+            return isValid;
+        }
+
+        // Helper function to validate email format
+        function isValidEmail(email) {
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            return emailRegex.test(email);
+        }
+
+        // Helper function to validate phone format
+        function isValidPhone(phone) {
+            const digitsOnly = phone.replace(/\D/g, '');
+            return digitsOnly.length >= 10 && digitsOnly.length <= 15;
+        }
+
+        // Helper function to check if date is today or future
+        function isFutureDate(dateString) {
+            const selectedDate = new Date(dateString);
+            const today = new Date();
+            today.setHours(0, 0, 0, 0);
+            return selectedDate >= today;
+        }
+
+        // Show error styling and message
+        function showError(element, message) {
+            element.style.borderColor = '#ef4444';
+            element.style.backgroundColor = '#fef2f2';
+            
+            const errorDiv = document.createElement('div');
+            errorDiv.className = 'error-message';
+            errorDiv.textContent = message;
+            element.parentNode.appendChild(errorDiv);
+        }
+
+        // Clear all error states
+        function clearErrors() {
+            const inputs = document.querySelectorAll('input, textarea');
+            inputs.forEach(input => {
+                input.style.borderColor = '';
+                input.style.backgroundColor = '';
+            });
+            
+            const errorMessages = document.querySelectorAll('.error-message');
+            errorMessages.forEach(msg => msg.remove());
+            
+            const errorSummary = document.querySelector('.error-summary');
+            if (errorSummary) errorSummary.remove();
+            
+            const successMessage = document.querySelector('.success-message');
+            if (successMessage) successMessage.remove();
+        }
+
+        // Show error summary at the top
+        function showErrorSummary(messages) {
+            const formCard = document.querySelector('.booking-form');
+            const existingSummary = document.querySelector('.error-summary');
+            
+            if (existingSummary) existingSummary.remove();
+            
+            const summaryDiv = document.createElement('div');
+            summaryDiv.className = 'error-summary';
+            summaryDiv.style.backgroundColor = '#fef2f2';
+            summaryDiv.style.border = '1px solid #ef4444';
+            summaryDiv.style.borderRadius = '8px';
+            summaryDiv.style.padding = '1rem';
+            summaryDiv.style.marginBottom = '1.5rem';
+            summaryDiv.style.color = '#991b1b';
+            
+            summaryDiv.innerHTML = `
+                <strong style="display: block; margin-bottom: 0.5rem;">Please fix the following errors:</strong>
+                <ul style="margin: 0; padding-left: 1.5rem;">
+                    ${messages.map(msg => `<li>${msg}</li>`).join('')}
+                </ul>
+            `;
+            
+            formCard.insertBefore(summaryDiv, formCard.firstChild);
+            formCard.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
+        // Show success message
+        function showSuccessMessage() {
+            const formCard = document.querySelector('.booking-form');
+            const successDiv = document.createElement('div');
+            successDiv.className = 'success-message';
+            successDiv.style.backgroundColor = '#f0fdf4';
+            successDiv.style.border = '1px solid #22c55e';
+            successDiv.style.borderRadius = '8px';
+            successDiv.style.padding = '1rem';
+            successDiv.style.marginBottom = '1.5rem';
+            successDiv.style.color = '#166534';
+            successDiv.style.textAlign = 'center';
+            successDiv.innerHTML = `
+                <strong>✓ City Tour Booking Submitted Successfully!</strong>
+                <p style="margin: 0.5rem 0 0 0;">We'll contact you within 24 hours to confirm.</p>
+            `;
+            
+            formCard.insertBefore(successDiv, formCard.firstChild);
+            formCard.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
+        // Reset form
+        function resetForm() {
+            document.querySelector('#fullName').value = '';
+            document.querySelector('#email').value = '';
+            document.querySelector('#phone').value = '';
+            document.querySelector('#date').value = '';
+            document.querySelector('#time').value = '';
+            document.querySelector('#notes').value = '';
+            
+            const successMessage = document.querySelector('.success-message');
+            if (successMessage) successMessage.remove();
+        }
+
+        // Set minimum date to today when page loads
+        document.addEventListener('DOMContentLoaded', function() {
+            const dateInput = document.querySelector('#date');
+            const today = new Date().toISOString().split('T')[0];
+            dateInput.min = today;
+        });
+    </script>
+</body>
+</html>

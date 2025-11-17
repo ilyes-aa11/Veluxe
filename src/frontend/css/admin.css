@@ -159,14 +159,15 @@ a {
 .stats {
     width: 95%;
     margin-top: 4vh;
-    display: flex;
+    display: grid;
+    grid-template-columns: repeat(4,20%);
     justify-content: space-evenly;
-    gap: 3%;
+    column-gap: 3%;
+    row-gap: 2%;
 }
 
 .stat-box {
     height: 30vh;
-    width: 20%;
     border: 1px rgb(182, 182, 182) solid;
     background-color: white;
     display: flex;
@@ -198,6 +199,7 @@ a {
 .table {
     width: 95%;
     margin-top: 10vh;
+    margin-bottom: 10vh;
     border: 1px solid rgb(196, 193, 193);
     border-bottom: none;
     background-color: white;
@@ -349,6 +351,22 @@ a {
 .status-rejected {
     background-color: #fee2e2;
     color: #dc2626;
+    padding: 0.3rem 0.8rem;
+    border-radius: 10px;
+    width: fit-content;
+}
+
+.status-available {
+    background-color: #01f7ff;
+    color: #0a75f0;
+    padding: 0.3rem 0.8rem;
+    border-radius: 10px;
+    width: fit-content;
+}
+
+.status-reserved {
+    background-color: #ff0116;
+    color: #640505;
     padding: 0.3rem 0.8rem;
     border-radius: 10px;
     width: fit-content;

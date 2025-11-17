@@ -4,10 +4,10 @@ const viewBtn = document.getElementsByClassName("action-view")
 const removeBtn = document.getElementsByClassName("action-remove")
 const popUpBtn = document.getElementsByClassName("pop-up-btn")
 const logoutBtn = document.getElementById("logout")
-const totalCount = document.getElementById("total-req") // exclusive to admin.html
-const approvedCount = document.getElementById("approved-req") // exclusive to admin.html
-const rejectedCount = document.getElementById("rejected-req") // exclusive to admin.html
-const pendingCount = document.getElementById("pending-req") // exclusive to admin.html
+const totalCount = document.getElementById("total-req")
+const approvedCount = document.getElementById("approved-req")
+const rejectedCount = document.getElementById("rejected-req") 
+const pendingCount = document.getElementById("pending-req") 
 const popUp = document.getElementById("pop-up")
 const popUpShadow = document.getElementById("body-shadow")
 
@@ -28,7 +28,6 @@ for(let btn of popUpBtn) {
 for(let btn of removeBtn) {
     btn.addEventListener('click', () => {removeBtnHandler(btn)})
 }
-logoutBtn.addEventListener('click', () => {window.close()})
 ////////////////////
 
 

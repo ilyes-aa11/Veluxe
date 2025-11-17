@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Login - Velux Hotel</title>
+    <link rel="stylesheet" href="../css/adminLogin.css">
+</head>
+<body>
+    <div class="login-container">
+        <div class="header">
+            <h1>Admin Portal</h1>
+            <p>Velux Hotel</p>
+        </div>
+
+        <form id="loginForm">
+            <div class="form-group">
+                <label for="email">Email Address</label>
+                <input type="email" id="email" placeholder="admin@velux.com" required>
+            </div>
+
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input type="password" id="password" placeholder="Enter your password" required>
+            </div>
+
+            <button type="submit" class="login-btn">Login</button>
+        </form>
+
+        <p class="footer-text">© 2025 Velux Hotel. All rights reserved.</p>
+    </div>
+
+    <script>
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const email = "veluxe@gmail.com"
+            const password = "1234"
+            const emailValue = document.getElementById('email').value;
+            const passwordValue = document.getElementById('password').value;
+            
+            if (emailValue == email && passwordValue == password) {
+                window.location.href = 'dashboard.html';
+            }
+            else {
+                alert('Wrong password or email. Try again!')
+            }
+        });
+    </script>
+</body>
+</html>

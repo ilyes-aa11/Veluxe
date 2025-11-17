@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Velux Hotel</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        /* Navigation */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 3rem;
+            background: white;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo {
+            font-size: 1.2rem;
+            color: #2196F3;
+            font-weight: 600;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #555;
+            font-size: 0.95rem;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #2196F3;
+        }
+
+        .nav-links a.active {
+            color: #2196F3;
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 500px;
+            background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url("images/home.JPG");
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: white;
+            padding: 2rem;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            font-weight: 400;
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+            opacity: 0.95;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .btn {
+            padding: 0.8rem 2rem;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background: #2196F3;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #1976D2;
+        }
+
+        .btn-secondary {
+            background: white;
+            color: #333;
+        }
+
+        .btn-secondary:hover {
+            background: #f5f5f5;
+        }
+
+        /* Services Section */
+        .services {
+            padding: 4rem 3rem;
+            background: #f9f9f9;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 1rem;
+        }
+
+        .section-header h2 {
+            font-size: 2rem;
+            color: #333;
+            margin-bottom: 0.5rem;
+            font-weight: 400;
+        }
+
+        .section-description {
+            text-align: center;
+            color: #777;
+            margin-bottom: 3rem;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .service-card {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .service-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+        }
+
+        .service-image {
+            height: 200px;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+            
+        }
+
+        .service-icon {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            width: 50px;
+            height: 50px;
+            background: #2196F3;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.3rem;
+        }
+
+        .icon-pink {
+            background: #E91E63;
+        }
+
+        .icon-orange {
+            background: #FF5722;
+        }
+
+        .icon-purple {
+            background: #9C27B0;
+        }
+
+        .icon-cyan {
+            background: #00BCD4;
+        }
+
+        .service-content {
+            padding: 1.5rem;
+        }
+
+        .service-content h3 {
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+            color: #333;
+            font-weight: 500;
+        }
+
+        .service-content p {
+            color: #777;
+            margin-bottom: 1rem;
+            font-size: 0.95rem;
+        }
+
+        .service-link {
+            color: #2196F3;
+            text-decoration: none;
+            font-size: 0.9rem;
+        }
+
+        .service-link:hover {
+            text-decoration: underline;
+        }
+
+        /* Why Choose Section */
+        .why-choose {
+            padding: 4rem 3rem;
+            background: white;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .feature {
+            text-align: center;
+        }
+
+        .feature-icon {
+            width: 80px;
+            height: 80px;
+            background: #2196F3;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1rem;
+            color: white;
+            font-size: 2rem;
+        }
+
+        .feature h3 {
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+
+        .feature p {
+            color: #777;
+            font-size: 0.95rem;
+        }
+
+        /* CTA Section */
+        .cta {
+            padding: 4rem 3rem;
+            background: linear-gradient(135deg, #2196F3, #1976D2);
+            text-align: center;
+            color: white;
+        }
+
+        .cta h2 {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            font-weight: 400;
+        }
+
+        .cta p {
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+            opacity: 0.95;
+        }
+
+        .cta .btn {
+            background: white;
+            color: #2196F3;
+        }
+
+        .cta .btn:hover {
+            background: #f5f5f5;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            nav {
+                flex-direction: column;
+                padding: 1rem;
+                gap: 1rem;
+            }
+
+            .nav-links {
+                flex-wrap: wrap;
+                gap: 1rem;
+                justify-content: center;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+                width: 100%;
+                max-width: 300px;
+            }
+
+            .services, .why-choose, .cta {
+                padding: 3rem 1.5rem;
+            }
+
+            .services-grid, .features-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="logo">Velux Hotel</div>
+        <ul class="nav-links">
+            <li><a href="home.html" class="active">Home</a></li>
+            <li><a href="room.html">Book Room</a></li>
+            <li><a href="dining.html">Dining</a></li>
+            <li><a href="spa.html">Spa & Wellness</a></li>
+            <li><a href="gym.html">Gym</a></li>
+            <li><a href="conf.html">Conference</a></li>
+            <li><a href="city-tour.html">City Tour</a></li>
+                <li><a href="trans.html">Transportation</a></li>
+
+        </ul>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <h1>Welcome to Velux Hotel</h1>
+        <p>Experience unparalleled luxury and exceptional service. Book your perfect stay today.</p>
+        <div class="hero-buttons">
+            <a href="room.html" class="btn btn-primary">Book a Room</a>
+            <a href="#contact" class="btn btn-secondary">Contact Us</a>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services" id="services">
+        <div class="section-header">
+            <h2>Our Services</h2>
+        </div>
+        <p class="section-description">Discover our premium services designed to make your stay unforgettable</p>
+        
+        <div class="services-grid">
+            <!-- Room Booking -->
+            <div class="service-card">
+                <div class="service-image" style="background: url('images/room.JPG'); background-size: cover; height: 400px;">
+                    <div class="service-icon"><i class="fas fa-bed"></i></div>
+                </div>
+                <div class="service-content">
+                    <h3>Room Booking</h3>
+                    <p>Luxury rooms and suites with stunning views</p>
+                    <a href="room.html" class="service-link">Book Now →</a>
+                </div>
+            </div>
+
+            <!-- Dining Reservations -->
+            <div class="service-card">
+                <div class="service-image" style="background: url('images/dining.JPG'); background-size: cover; height: 400px;">
+                    <div class="service-icon icon-purple"><i class="fas fa-utensils"></i></div>
+                </div>
+                <div class="service-content">
+                    <h3>Dining Reservations</h3>
+                    <p>World-class restaurants and fine dining experiences</p>
+                    <a href="dining.html" class="service-link">Book Now →</a>
+                </div>
+            </div>
+
+            <!-- Spa & Wellness -->
+            <div class="service-card">
+                <div class="service-image" style="background: url('images/spa.JPG'); background-size: cover; height: 400px;">
+                    <div class="service-icon icon-pink"><i class="fas fa-spa"></i></div>
+                </div>
+                <div class="service-content">
+                    <h3>Spa & Wellness</h3>
+                    <p>Rejuvenating treatments and relaxation</p>
+                    <a href="spa.html" class="service-link">Book Now →</a>
+                </div>
+            </div>
+
+            <!-- Fitness Center -->
+            <div class="service-card">
+                <div class="service-image" style="background: url('images/gym.JPG'); background-size: cover; height: 400px;">
+                    <div class="service-icon icon-orange"><i class="fas fa-dumbbell"></i></div>
+                </div>
+                <div class="service-content">
+                    <h3>Fitness Center</h3>
+                    <p>State-of-the-art gym and personal training</p>
+                    <a href="gym.html" class="service-link">Book Now →</a>
+                </div>
+            </div>
+
+            <!-- Conference Rooms -->
+            <div class="service-card">
+                <div class="service-image" style="background: url('images/conf.JPG'); background-size: cover; height: 400px;">
+                    <div class="service-icon icon-purple"><i class="fas fa-presentation"></i></div>
+                </div>
+                <div class="service-content">
+                    <h3>Conference Rooms</h3>
+                    <p>Professional meeting spaces and events</p>
+                    <a href="conf.html" class="service-link">Book Now →</a>
+                </div>
+            </div>
+
+            <!-- Transportation -->
+            <div class="service-card">
+                <div class="service-image" style="background: url('images/car.JPG'); background-size: cover; height: 400px;">
+                    <div class="service-icon icon-cyan"><i class="fas fa-car"></i></div>
+                </div>
+                <div class="service-content">
+                    <h3>Transportation</h3>
+                    <p>Airport transfers and car rental services</p>
+                    <a href="trans.html" class="service-link">Book Now →</a>
+                </div>
+            </div>
+
+            <!-- Local Tours -->
+            <div class="service-card">
+                <div class="service-image" style="background: url('images/tour.JPG'); background-size: cover; height: 400px;">
+                    <div class="service-icon"><i class="fas fa-map-marked-alt"></i></div>
+                </div>
+                <div class="service-content">
+                    <h3>Local Tours</h3>
+                    <p>Curated experiences and city tours</p>
+                    <a href="city-tour.html" class="service-link">Book Now →</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Choose Section -->
+    <section class="why-choose">
+        <div class="section-header">
+            <h2>Why Choose Velux</h2>
+        </div>
+        <p class="section-description">We pride ourselves on delivering exceptional experiences</p>
+        
+        <div class="features-grid">
+            <div class="feature">
+                <div class="feature-icon"><i class="fas fa-award"></i></div>
+                <h3>5-Star Service</h3>
+                <p>Exceptional hospitality</p>
+            </div>
+
+            <div class="feature">
+                <div class="feature-icon"><i class="fas fa-gem"></i></div>
+                <h3>Luxury Amenities</h3>
+                <p>Premium facilities</p>
+            </div>
+
+            <div class="feature">
+                <div class="feature-icon"><i class="fas fa-calendar-check"></i></div>
+                <h3>Easy Booking</h3>
+                <p>Simple reservation process</p>
+            </div>
+
+            <div class="feature">
+                <div class="feature-icon"><i class="fas fa-map-marker-alt"></i></div>
+                <h3>Prime Location</h3>
+                <p>City center access</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta">
+       
+        <h2 id="contact">Contact US</h2>
+        <p>Email: veluxe@gmail.com</p>
+        <p>Phone: +1 (234) 567-8901</p>
+        <p>Address: 123 Velux St, Suite 100</p>
+        <p>City: Dergana</p>
+        <p>Book your stay with us today!</p>
+        <a href="room.html" class="btn">Book Now</a>
+    </section>
+</body>
+</html>

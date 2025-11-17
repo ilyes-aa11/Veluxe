@@ -13,8 +13,8 @@
             <p id="title2">Velux Hotel</p>
         </div>
         <div class="nav-menu">
-            <a href="dashboard.html">
-                <button class="nav-btn" id="dashboard" style="background-color: #3B82F6;color: white;">
+            <a href="adminDashboard.html">
+                <button class="nav-btn" id="Dashboard" style="background-color: #3B82F6;color: white;">
                     <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
                         <path d="M3 13h8V3H3v10zm0 8h8v-6H3v6zm10 0h8V11h-8v10zm0-18v6h8V3h-8z"/>
                     </svg>
@@ -108,14 +108,14 @@
                 <div class="stat-box">
                     <div class="stat-box-text">
                         <p>Total Requests</p>
-                        <p class="stat-box-text-number" id="total-req">1</p>
+                        <p class="stat-box-text-number" id="total-req">0</p>
                     </div>
                     <img src="../images/admin/document.png" alt="">
                 </div>
                 <div class="stat-box">
                     <div class="stat-box-text">
                         <p>Pending</p>
-                        <p class="stat-box-text-number" id="pending-req">1</p>
+                        <p class="stat-box-text-number" id="pending-req">0</p>
                     </div>
                     <img src="../images/admin/clock.png" alt="">
                 </div>
@@ -143,18 +143,7 @@
                     <p>Status</p>
                     <p style="text-align: right;">Actions</p>
                 </div>
-                <div class="table-row">
-                    <p>REQ-001</p>
-                    <p>Rattouche Ilyes</p>
-                    <p class="service-type-dining">Dining</p>
-                    <p>2025-10-28 19:00</p>
-                    <p class="status-pending">Pending</p>
-                    <div class="table-column-action">
-                        <button class="action-btn action-view">👁 View</button>
-                        <button class="action-btn action-approve">Approve</button>
-                        <button class="action-btn action-reject">Reject</button>
-                    </div>
-                </div>
+                
             </div>
         </div>
     </div>
@@ -210,5 +199,6 @@
         </div>
     </div>
 </body>
+<script src="../js/loadTotalRequests.js"></script>
 <script src="../js/adminButtons.js"></script>
 </html>

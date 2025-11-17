@@ -219,7 +219,7 @@ a {
     margin-bottom: 2rem;
     border: 1px solid rgb(196, 193, 193);
     background-color: white;
-    overflow-x: scroll;
+    overflow-x: auto;
     border-radius: 8px;
 }
 

@@ -231,6 +231,7 @@ a {
     display: grid;
     grid-template-columns: 10% 15% 15% 20% 10% 30%;
     align-items: center;
+    overflow-x:visible;
     transition: background-color 200ms ease;
     gap: 0.5rem;
 }

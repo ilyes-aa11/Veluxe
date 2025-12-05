@@ -6,7 +6,7 @@ document.getElementById('loginForm').addEventListener('submit', function (e) {
     const passwordValue = document.getElementById('password').value;
 
     if (emailValue == email && passwordValue == password) {
-        window.location.href = 'adminDashboard.html';
+        window.location.href = 'adminDashboard.html'
     }
     else {
         alert('Wrong password or email. Try again!')

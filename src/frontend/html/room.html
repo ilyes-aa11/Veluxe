@@ -1,334 +1,33 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Book Your Room - Velux Hotel</title>
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
-            background-color: #f9fafb;
-        }
-
-        /* Navigation */
-        /* Navigation */
-        nav {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 1rem 3rem;
-            background: white;
-            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
-            position: sticky;
-            top: 0;
-            z-index: 1000;
-        }
-
-        .logo {
-            font-size: 1.2rem;
-            color: #2196F3;
-            font-weight: 600;
-        }
-
-        .nav-links {
-            display: flex;
-            list-style: none;
-            gap: 2rem;
-            align-items: center;
-        }
-
-        .nav-links a {
-            text-decoration: none;
-            color: #555;
-            font-size: 0.95rem;
-            transition: color 0.3s;
-        }
-
-        .nav-links a:hover {
-            color: #2196F3;
-        }
-
-        .nav-links a.active {
-            color: #2196F3;
-        }
-        /* Hero Section */
-        .hero {
-            position: relative;
-            height: 320px;
-            background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)),
-                        url("../images/hotel/room.JPG");
-            background-position: center;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            color: white;
-        }
-
-        .hero-icon {
-            width: 80px;
-            height: 80px;
-            background: #3b82f6;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin-bottom: 24px;
-        }
-
-        .hero-icon svg {
-            width: 40px;
-            height: 40px;
-            stroke: white;
-            fill: none;
-            stroke-width: 2;
-        }
-
-        .hero h1 {
-            font-size: 48px;
-            font-weight: 400;
-            margin-bottom: 12px;
-        }
-
-        .hero p {
-            font-size: 18px;
-            opacity: 0.9;
-        }
-
-        /* Main Content */
-        .content {
-            max-width: 1280px;
-            margin: 0 auto;
-            padding: 64px 20px;
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 48px;
-        }
-
-        /* About Section */
-        .about h2 {
-            font-size: 32px;
-            font-weight: 400;
-            color: #1f2937;
-            margin-bottom: 24px;
-        }
-
-        .about-text {
-            color: #6b7280;
-            line-height: 1.6;
-            margin-bottom: 32px;
-        }
-
-        .about h3 {
-            font-size: 24px;
-            font-weight: 400;
-            color: #1f2937;
-            margin-bottom: 16px;
-        }
-
-        .features {
-            list-style: none;
-        }
-
-        .features li {
-            display: flex;
-            align-items: start;
-            margin-bottom: 12px;
-            color: #4b5563;
-        }
-
-        .features li::before {
-            content: '';
-            width: 8px;
-            height: 8px;
-            background: #3b82f6;
-            border-radius: 50%;
-            margin-right: 12px;
-            margin-top: 8px;
-            flex-shrink: 0;
-        }
-
-        /* Form Section */
-        .form-card {
-            background: white;
-            border-radius: 12px;
-            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-            padding: 32px;
-        }
-
-        .form-header {
-            margin-bottom: 24px;
-        }
-
-        .form-header h2 {
-            font-size: 24px;
-            font-weight: 400;
-            color: #1f2937;
-            margin-bottom: 8px;
-        }
-
-        .form-header p {
-            color: #6b7280;
-            font-size: 14px;
-        }
-
-        .section-title {
-            font-size: 18px;
-            font-weight: 500;
-            color: #1f2937;
-            margin-bottom: 16px;
-            margin-top: 24px;
-        }
-
-        .section-title:first-of-type {
-            margin-top: 0;
-        }
-
-        .form-group {
-            margin-bottom: 20px;
-        }
-
-        .form-row {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 16px;
-        }
-
-        label {
-            display: flex;
-            align-items: center;
-            font-size: 14px;
-            color: #374151;
-            margin-bottom: 8px;
-        }
-
-        label svg {
-            width: 16px;
-            height: 16px;
-            margin-right: 6px;
-            stroke: currentColor;
-            fill: none;
-            stroke-width: 2;
-        }
-
-        .required {
-            color: #ef4444;
-            margin-left: 4px;
-        }
-
-        input, textarea {
-            width: 100%;
-            padding: 12px 16px;
-            border: 1px solid #d1d5db;
-            border-radius: 8px;
-            font-size: 14px;
-            font-family: inherit;
-            transition: all 0.3s;
-        }
-
-        input:focus, textarea:focus {
-            outline: none;
-            border-color: #3b82f6;
-            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
-        }
-
-        input::placeholder, textarea::placeholder {
-            color: #9ca3af;
-        }
-
-        textarea {
-            resize: vertical;
-            min-height: 100px;
-        }
-
-        .submit-btn {
-            width: 100%;
-            padding: 14px;
-            background: #3b82f6;
-            color: white;
-            border: none;
-            border-radius: 8px;
-            font-size: 16px;
-            font-weight: 500;
-            cursor: pointer;
-            transition: background 0.3s;
-            margin-top: 8px;
-        }
-
-        .submit-btn:hover {
-            background: #2563eb;
-        }
-
-        .form-note {
-            text-align: center;
-            font-size: 13px;
-            color: #9ca3af;
-            margin-top: 16px;
-        }
-        select {
-    width: 100%;
-    padding: 12px 16px;
-    border: 1px solid #d1d5db;
-    border-radius: 8px;
-    font-size: 14px;
-    font-family: inherit;
-    transition: all 0.3s;
-    background-color: white;
-    cursor: pointer;
-}
-
-select:focus {
-    outline: none;
-    border-color: #3b82f6;
-    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
-}
-
-        @media (max-width: 968px) {
-            .nav-links {
-                display: none;
-            }
-
-            .content {
-                grid-template-columns: 1fr;
-                padding: 32px 20px;
-            }
-
-            .form-row {
-                grid-template-columns: 1fr;
-            }
-
-            .hero h1 {
-                font-size: 36px;
-            }
-        }
-    </style>
+    <link rel="stylesheet" href="../css/customer/room.css">
 </head>
+
 <body>
     <!-- Navigation -->
     <nav>
-        
-            <div class="logo">Velux Hotel</div>
-            <ul class="nav-links">
-                <li><a href="home.html">Home</a></li>
-                <li><a href="room.html" class="active">Book Room</a></li>
-                <li><a href="dining.html">Dining</a></li>
-                <li><a href="spa.html">Spa & Wellness</a></li>
-                <li><a href="gym.html">Gym</a></li>
-                <li><a href="conf.html">Conference</a></li>
-                <li><a href="city-tour.html">City Tour</a></li>
-                    <li><a href="trans.html">Transportation</a></li>
-            </ul>
-          
+
+        <div class="logo">Velux Hotel</div>
+        <ul class="nav-links">
+            <li><a href="home.html">Home</a></li>
+            <li><a href="room.html" class="active">Book Room</a></li>
+            <li><a href="dining.html">Dining</a></li>
+            <li><a href="spa.html">Spa & Wellness</a></li>
+            <li><a href="gym.html">Gym</a></li>
+            <li><a href="conf.html">Conference</a></li>
+            <li><a href="city-tour.html">City Tour</a></li>
+            <li><a href="trans.html">Transportation</a></li>
+        </ul>
+
         </div>
     </nav>
 
-      
+
 
     <!-- Hero Section -->
     <div class="hero">
@@ -348,7 +47,8 @@ select:focus {
         <div class="about">
             <h2>About This Service</h2>
             <p class="about-text">
-                Choose from our selection of premium rooms and suites, each designed with comfort and elegance in mind. Enjoy stunning views, modern amenities, and exceptional service.
+                Choose from our selection of premium rooms and suites, each designed with comfort and elegance in mind.
+                Enjoy stunning views, modern amenities, and exceptional service.
             </p>
 
             <h3>Features & Benefits</h3>
@@ -396,7 +96,9 @@ select:focus {
                 <div class="form-group">
                     <label>
                         <svg viewBox="0 0 24 24">
-                            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+                            <path
+                                d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z">
+                            </path>
                         </svg>
                         Phone Number <span class="required">*</span>
                     </label>
@@ -409,23 +111,23 @@ select:focus {
             <div class="form-row">
                 <!-- Add this right after the "Booking Details" section title and before the date/time form-row -->
 
-<div class="form-group">
-    <label>
-        <svg viewBox="0 0 24 24">
-            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
-            <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
-        </svg>
-        Room Type <span class="required">*</span>
-    </label>
-    <select id="roomType" required>
-        <option value="">Select a room type</option>
-        <option value="standard">Standard Room</option>
-        <option value="deluxe">Deluxe Room</option>
-        <option value="suite">Suite</option>
-        <option value="executive">Executive Suite</option>
-        <option value="presidential">Presidential Suite</option>
-    </select>
-</div>
+                <div class="form-group">
+                    <label>
+                        <svg viewBox="0 0 24 24">
+                            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                            <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                        </svg>
+                        Room Type <span class="required">*</span>
+                    </label>
+                    <select id="roomType" required>
+                        <option value="">Select a room type</option>
+                        <option value="standard">Standard Room</option>
+                        <option value="deluxe">Deluxe Room</option>
+                        <option value="suite">Suite</option>
+                        <option value="executive">Executive Suite</option>
+                        <option value="presidential">Presidential Suite</option>
+                    </select>
+                </div>
                 <div class="form-group">
                     <label>
                         <svg viewBox="0 0 24 24">
@@ -460,7 +162,7 @@ select:focus {
                 <textarea placeholder="Any special requirements or preferences..."></textarea>
             </div>
 
-            <button class="submit-btn" onclick="submitBooking()">Submit Booking Request</button>
+            <button class="submit-btn" id="submit-btn">Submit Booking Request</button>
 
             <p class="form-note">
                 Your booking request will be reviewed by our team. We'll contact you within 24 hours to confirm.
@@ -468,269 +170,7 @@ select:focus {
         </div>
     </div>
 
-    <script>
-        function submitBooking() {
-            alert('Thank you for your booking request! We will contact you within 24 hours to confirm.');
-        }
-
-        // Set minimum date to today
-        const dateInput = document.querySelector('input[type="date"]');
-        const today = new Date().toISOString().split('T')[0];
-        dateInput.min = today;
-      function submitBooking() {
-    // Get form elements
-    const fullName = document.querySelector('input[type="text"]');
-    const email = document.querySelector('input[type="email"]');
-    const phone = document.querySelector('input[type="tel"]');
-    const date = document.querySelector('input[type="date"]');
-    const time = document.querySelector('input[type="time"]');
-    const notes = document.querySelector('textarea');
-    
-    // Clear previous error states
-    clearErrors();
-    
-    let isValid = true;
-    let errorMessages = [];
-    
-    // Validate Full Name
-    if (!fullName.value.trim()) {
-        showError(fullName, 'Full name is required');
-        errorMessages.push('Full name is required');
-        isValid = false;
-    } else if (fullName.value.trim().length < 2) {
-        showError(fullName, 'Name must be at least 2 characters');
-        errorMessages.push('Name must be at least 2 characters');
-        isValid = false;
-    }
-    
-    // Validate Email
-    if (!email.value.trim()) {
-        showError(email, 'Email is required');
-        errorMessages.push('Email is required');
-        isValid = false;
-    } else if (!isValidEmail(email.value)) {
-        showError(email, 'Please enter a valid email address');
-        errorMessages.push('Please enter a valid email address');
-        isValid = false;
-    }
-    
-    // Validate Phone
-    if (!phone.value.trim()) {
-        showError(phone, 'Phone number is required');
-        errorMessages.push('Phone number is required');
-        isValid = false;
-    } else if (!isValidPhone(phone.value)) {
-        showError(phone, 'Please enter a valid phone number');
-        errorMessages.push('Please enter a valid phone number');
-        isValid = false;
-    }
-    
-    // Validate Date
-    if (!date.value) {
-        showError(date, 'Preferred date is required');
-        errorMessages.push('Preferred date is required');
-        isValid = false;
-    } else if (!isFutureDate(date.value)) {
-        showError(date, 'Date must be today or in the future');
-        errorMessages.push('Date must be today or in the future');
-        isValid = false;
-    }
-    
-    // Validate Time
-    if (!time.value) {
-        showError(time, 'Preferred time is required');
-        errorMessages.push('Preferred time is required');
-        isValid = false;
-    }
-    
-    // If all validations pass
-    if (isValid) {
-        const bookingData = {
-            fullName: fullName.value.trim(),
-            email: email.value.trim(),
-            phone: phone.value.trim(),
-            date: date.value,
-            time: time.value,
-            notes: notes.value.trim()
-        };
-        
-        // Show success message
-        showSuccessMessage();
-        
-        // Log booking data (replace with actual submission logic)
-        console.log('Booking submitted:', bookingData);
-        
-        // Reset form after successful submission
-        setTimeout(() => {
-            resetForm();
-        }, 2000);
-    } else {
-        // Show error summary
-        showErrorSummary(errorMessages);
-    }
-    
-    return isValid;
-}
-
-// Helper function to validate email format
-function isValidEmail(email) {
-    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    return emailRegex.test(email);
-}
-
-// Helper function to validate phone format
-function isValidPhone(phone) {
-    // Remove all non-digit characters for validation
-    const digitsOnly = phone.replace(/\D/g, '');
-    // Check if it has 10-15 digits
-    return digitsOnly.length >= 10 && digitsOnly.length <= 15;
-}
-
-// Helper function to check if date is today or future
-function isFutureDate(dateString) {
-    const selectedDate = new Date(dateString);
-    const today = new Date();
-    today.setHours(0, 0, 0, 0);
-    return selectedDate >= today;
-}
-
-// Show error styling and message
-function showError(element, message) {
-    element.style.borderColor = '#ef4444';
-    element.style.backgroundColor = '#fef2f2';
-    
-    // Create error message element if it doesn't exist
-    if (!element.nextElementSibling || !element.nextElementSibling.classList.contains('error-message')) {
-        const errorDiv = document.createElement('div');
-        errorDiv.className = 'error-message';
-        errorDiv.style.color = '#ef4444';
-        errorDiv.style.fontSize = '0.875rem';
-        errorDiv.style.marginTop = '0.25rem';
-        errorDiv.textContent = message;
-        element.parentNode.insertBefore(errorDiv, element.nextSibling);
-    }
-}
-
-// Clear all error states
-function clearErrors() {
-    const inputs = document.querySelectorAll('input, textarea');
-    inputs.forEach(input => {
-        input.style.borderColor = '';
-        input.style.backgroundColor = '';
-    });
-    
-    const errorMessages = document.querySelectorAll('.error-message');
-    errorMessages.forEach(msg => msg.remove());
-    
-    const errorSummary = document.querySelector('.error-summary');
-    if (errorSummary) errorSummary.remove();
-    
-    const successMessage = document.querySelector('.success-message');
-    if (successMessage) successMessage.remove();
-}
-
-// Show error summary at the top
-function showErrorSummary(messages) {
-    const formCard = document.querySelector('.form-card');
-    const existingSummary = document.querySelector('.error-summary');
-    
-    if (existingSummary) existingSummary.remove();
-    
-    const summaryDiv = document.createElement('div');
-    summaryDiv.className = 'error-summary';
-    summaryDiv.style.backgroundColor = '#fef2f2';
-    summaryDiv.style.border = '1px solid #ef4444';
-    summaryDiv.style.borderRadius = '8px';
-    summaryDiv.style.padding = '1rem';
-    summaryDiv.style.marginBottom = '1.5rem';
-    summaryDiv.style.color = '#991b1b';
-    
-    summaryDiv.innerHTML = `
-        <strong style="display: block; margin-bottom: 0.5rem;">Please fix the following errors:</strong>
-        <ul style="margin: 0; padding-left: 1.5rem;">
-            ${messages.map(msg => `<li>${msg}</li>`).join('')}
-        </ul>
-    `;
-    
-    formCard.insertBefore(summaryDiv, formCard.firstChild);
-    
-    // Scroll to top of form
-    formCard.scrollIntoView({ behavior: 'smooth', block: 'start' });
-}
-
-// Show success message
-function showSuccessMessage() {
-    const formCard = document.querySelector('.form-card');
-    const successDiv = document.createElement('div');
-    successDiv.className = 'success-message';
-    successDiv.style.backgroundColor = '#f0fdf4';
-    successDiv.style.border = '1px solid #22c55e';
-    successDiv.style.borderRadius = '8px';
-    successDiv.style.padding = '1rem';
-    successDiv.style.marginBottom = '1.5rem';
-    successDiv.style.color = '#166534';
-    successDiv.style.textAlign = 'center';
-    successDiv.innerHTML = `
-        <strong>✓ Booking Request Submitted Successfully!</strong>
-        <p style="margin: 0.5rem 0 0 0;">We'll contact you within 24 hours to confirm.</p>
-    `;
-    
-    formCard.insertBefore(successDiv, formCard.firstChild);
-    formCard.scrollIntoView({ behavior: 'smooth', block: 'start' });
-}
-
-// Reset form
-function resetForm() {
-    document.querySelector('input[type="text"]').value = '';
-    document.querySelector('input[type="email"]').value = '';
-    document.querySelector('input[type="tel"]').value = '';
-    document.querySelector('input[type="date"]').value = '';
-    document.querySelector('input[type="time"]').value = '';
-    document.querySelector('textarea').value = '';
-    
-    const successMessage = document.querySelector('.success-message');
-    if (successMessage) successMessage.remove();
-}
-
-// Optional: Add real-time validation on blur
-document.addEventListener('DOMContentLoaded', function() {
-    const inputs = document.querySelectorAll('input[required], textarea');
-    
-    inputs.forEach(input => {
-        input.addEventListener('blur', function() {
-            // Clear previous error for this field
-            if (this.nextElementSibling && this.nextElementSibling.classList.contains('error-message')) {
-                this.nextElementSibling.remove();
-                this.style.borderColor = '';
-                this.style.backgroundColor = '';
-            }
-        });
-    });
-});
-// Add this line with the other element declarations at the top
-const roomType = document.querySelector('#roomType');
-
-// Add this validation block after the phone validation and before date validation
-// Validate Room Type
-if (!roomType.value) {
-    showError(roomType, 'Please select a room type');
-    errorMessages.push('Please select a room type');
-    isValid = false;
-}
-
-// Add roomType to the bookingData object
-const bookingData = {
-    fullName: fullName.value.trim(),
-    email: email.value.trim(),
-    phone: phone.value.trim(),
-    roomType: roomType.value,  // Add this line
-    date: date.value,
-    time: time.value,
-    notes: notes.value.trim()
-};
-
-// Add this line in the resetForm function
-document.querySelector('#roomType').value = '';
-    </script>
+    <script src="../js/customer/roomForm.js"></script>
 </body>
+
 </html>

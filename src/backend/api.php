@@ -1,16 +1,19 @@
 <?php
 
 include "database.php";
-include "customersUtils.php";
-include "PostRequestHandler.php";
-include "GetRequestHandler.php";
-include "DELETE-request.php";
+include "./utils/customersUtils.php";
+include "./utils/servicesUtils.php";
+include "./routes/PostRequestHandler.php";
+include "./routes/GetRequestHandler.php";
+include "./routes/DeleteRequestHandler.php";
+include "./routes/PutRequestHandler.php";
 
 $method = $_SERVER['REQUEST_METHOD'];
+header('Content-Type: application/json');
 
 switch ($method) {
     case 'POST':
-        header('Content-Type: application/json');
+        // for more info about how should the request be structured see ./JsonTemplates/
         $rawBody = file_get_contents("php://input");
         $body = json_decode($rawBody,true);
 
@@ -49,13 +52,23 @@ switch ($method) {
         break;
 
     case 'GET':
-        // request url should be: ...../api.php?category=...
-        header('Content-Type: application/json');
+        /* 
+        for requests : ...../api.php?category=...&status=...
+        for customers: .../api.php?category=customer&id=value|null
+        to get all customers dont specify a value for id
+        */
         $reqCategory = $_GET["category"];
 
         switch ($reqCategory) {
             case 'all':
-                handleAllPendingRequestGET($conn);
+                $reqStatus = $_GET["status"] ?? null;
+                if(!in_array($reqStatus,["pending","approved"],true)) {
+                    http_response_code(400);
+                    echo json_encode(["message" => "Invalid parameter status: '$reqStatus'"]);
+                }
+                else {
+                    handleAllRequestGET($conn,$reqStatus);
+                }
                 break;
             case 'room':
             case 'dining':
@@ -64,7 +77,17 @@ switch ($method) {
             case 'conference':
             case 'tourism':
             case 'transport':
-                handleTypePendingRequestGET($conn,$reqCategory);
+                $reqStatus = $_GET["status"] ?? null;
+                if(!in_array($reqStatus,["pending","approved"],true)) {
+                    http_response_code(400);
+                    echo json_encode(["message" => "Invalid parameter $reqStatus"]);
+                }
+                else {
+                    handleTypeRequestGET($conn,$reqCategory,$reqStatus);
+                }
+                break;
+            case 'customer':
+                handleCustomerGET($conn,$_GET['id'] ?? null);
                 break;
             default:
                 http_response_code(400);
@@ -74,21 +97,91 @@ switch ($method) {
         break;
 
     case 'DELETE':
-        // request url should be: ...../api.php?category=...&id=...
-        header('Content-Type: application/json');
+        // request url should be: ...../api.php?category=...&status=...&id=...
         $reqCategory = $_GET["category"] ?? null;
+        $reqStatus = $_GET["status"] ?? null;
         $reqID = $_GET["id"] ?? null;
-        if ($reqID == null || !ctype_digit($reqID)) {
+        if ($reqCategory == null || $reqStatus == null || $reqID == null || !ctype_digit($reqID)) {
             http_response_code(400); // Bad Request
-            echo json_encode(['error' => 'Invalid id']);
+            echo json_encode(['error' => 'Bad query parameters']);
             exit;
         }
         $reqTypes = ["room", "dining", "spa", "gym", "conference", "tourism", "transport"];
-        if ($reqCategory == null || !in_array($reqCategory, $reqTypes, true)) {
+        $reqStats = ["pending","approved"];
+        if (!in_array($reqCategory, $reqTypes, true)) {
             http_response_code(400);
             echo json_encode(['error' => 'Invalid category parameter']);
             exit;
         }
-        DeleteRequest($conn,$reqCategory,$reqID);
+        if (!in_array($reqStatus, $reqStats, true)) {
+            http_response_code(400);
+            echo json_encode(['error' => 'Invalid status parameter']);
+            exit;
+        }
+        handlePendingRequestDELETE($conn,$reqCategory,$reqStatus,$reqID);
+        break;
+
+    case 'PUT':
+        $rawBody = file_get_contents("php://input");
+        $body = json_decode($rawBody,true);
+
+        $reqCategory = $body["reqCategory"];
+        $reqID = $body["reqID"] ?? null;
+        $action = $body["action"];
+        if(!in_array($reqCategory,["room", "dining", "spa", "gym", "conference", "tourism", "transport"])) {
+            http_response_code(400);
+            echo json_encode([
+                "error" => "Invalid body argument in 'reqCategory': $reqCategory"]);
+            exit;
+        }
+        if(!in_array($action,["approve","reject"])) {
+            http_response_code(400);
+            echo json_encode([
+                "error" => "Invalid body argument in 'action': $action value must be either 'approve' or 'reject'"
+            ]);
+            exit;
+        }
+        if($reqID == null) {
+            http_response_code(400);
+            echo json_encode([
+                "error" => "Invalid body argument in 'reqID' must not be null"]);
+            exit;
+        }
+        $request = getPendingRequestByID($conn,$reqCategory,$reqID);
+        if($request == null) {
+            http_response_code(400);
+            echo json_encode([
+                "error" => "No pending request with category $reqCategory was found with id $reqID"
+            ]);
+            exit;
+        }
+        switch($reqCategory) {
+            case 'room':
+                handleRoomPUT($conn,$request,$action);
+                break;
+            case 'dining':
+                handleDiningPUT($conn,$request,$action);
+                break;
+            case 'spa':
+                handleSpaPUT($conn,$request,$action);
+                break;
+            case 'gym':
+                handleGymPUT($conn,$request,$action);
+                break;
+            case 'conference': 
+                handleConferencePUT($conn,$request,$action);
+                break;
+            case 'tourism':
+                handleTourismPUT($conn,$request,$action);
+                break;
+            case 'transport':
+                handleTransportPUT($conn,$request,$action);
+                break;
+        }
+        break;
+
+    default:
+        http_response_code(405); // METHOD NOT ALLOWED
+        echo json_encode(['message' => "Unsupported HTTP request method type must be POST,GET,DELETE,PUT"]);
         break;
 }

@@ -1,3 +1,4 @@
 ./src/backend/database.php
 ./src/backend/config.php
 ./src/backend/todo.txt
+./src/vendor

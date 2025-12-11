@@ -4,8 +4,9 @@ function getCustomerID(mysqli $conn,string $ssn) : string|null {
     try {
         $sql = "SELECT * FROM customers WHERE ssn = ?";
         $res = $conn->execute_query($sql,[$ssn]);
-        $customerID = $res->fetch_assoc()["cus_id"] ?? null;
-        return $customerID;
+        $row = $res->fetch_assoc();
+        if($row == null) return null;
+        return $row["cus_id"];
     }
     catch(mysqli_sql_exception $err) {
         http_response_code(500);

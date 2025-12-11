@@ -11,7 +11,7 @@ function handleTypeRequestGET(mysqli $conn,string $type,string $status) {
         http_response_code(200);
         echo json_encode($res->fetch_all(MYSQLI_ASSOC));
     }
-    catch(mysqli_sql_exception $err) {
+    catch(Exception $err) {
         http_response_code(500);
         echo json_encode([
             "error" => "Something went wrong inside" . $err->getFile() . " at line " . $err->getLine(),
@@ -49,7 +49,7 @@ function handleAllRequestGET(mysqli $conn,string $status) { // gets all the pend
         http_response_code(200);
         echo json_encode($res->fetch_all(MYSQLI_ASSOC));
     }
-    catch(mysqli_sql_exception $err) {
+    catch(Exception $err) {
         http_response_code(500);
         echo json_encode([
             "error" => "Something went wrong inside: " . $err->getFile() . " at line " . $err->getLine(),
@@ -57,7 +57,7 @@ function handleAllRequestGET(mysqli $conn,string $status) { // gets all the pend
     }
 }
 
-function handleCustomerGET(mysqli $conn,int|null $cusID = null) {
+function handleCustomerGET(mysqli $conn,?int $cusID = null) {
     try {
         if ($cusID === null) {
             $rows = getAllCustomers($conn);
@@ -68,7 +68,7 @@ function handleCustomerGET(mysqli $conn,int|null $cusID = null) {
         http_response_code(200);
         echo json_encode($rows);
     }
-    catch(mysqli_sql_exception $err) {
+    catch(Exception $err) {
         http_response_code(500);
         echo json_encode([
             "error" => "Something went wrong inside: " . $err->getFile() . " at line " . $err->getLine(),

@@ -16,7 +16,7 @@ function handlePendingRequestDELETE(mysqli $conn,string $reqCategory,string $req
         http_response_code(200);
         echo json_encode(["message" => "Request deleted successfully"]);
     }
-    catch(mysqli_sql_exception $err) {
+    catch(Exception $err) {
         http_response_code(500);
         echo json_encode([
             "error" => "Something went wrong inside" . $err->getFile() . " at line " . $err->getLine(),

@@ -7,6 +7,7 @@ include "./routes/PostRequestHandler.php";
 include "./routes/GetRequestHandler.php";
 include "./routes/DeleteRequestHandler.php";
 include "./routes/PutRequestHandler.php";
+include "./utils/mailSender.php";
 
 $method = $_SERVER['REQUEST_METHOD'];
 header('Content-Type: application/json');

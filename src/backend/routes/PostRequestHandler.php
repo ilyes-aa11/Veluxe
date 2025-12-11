@@ -15,7 +15,7 @@ function handleRoomPOST(mysqli $conn,$body,$customerID) {
         http_response_code(200);
         echo json_encode(["message" => 'Request registered successfully']);
     }
-    catch(mysqli_sql_exception $err) {
+    catch(Exception $err) {
         http_response_code(500);
         echo json_encode([
             "error" => "Something went wrong inside" . $err->getFile() . " at line " . $err->getLine(),
@@ -37,7 +37,7 @@ function handleDiningPOST(mysqli $conn,$body,$customerID) {
         http_response_code(200);
         echo json_encode(['message' => 'Request registered successfully']); 
     }
-    catch(mysqli_sql_exception $err) {
+    catch(Exception $err) {
         http_response_code(500);
         echo json_encode([
             "error" => "Something went wrong inside" . $err->getFile() . " at line " . $err->getLine(),
@@ -57,7 +57,7 @@ function handleSpaPOST(mysqli $conn,$body,$customerID) {
         http_response_code(200);
         echo json_encode(["message" => 'Request registered successfully']);
     }
-    catch(mysqli_sql_exception $err) {
+    catch(Exception $err) {
         http_response_code(500);
         echo json_encode([
             "error" => "Something went wrong inside" . $err->getFile() . " at line " . $err->getLine(),
@@ -78,7 +78,7 @@ function handleGymPOST(mysqli $conn,$body,$customerID) {
         http_response_code(200);
         echo json_encode(["message" => 'Request registered successfully']);
     }
-    catch(mysqli_sql_exception $err) {
+    catch(Exception $err) {
         http_response_code(500);
         echo json_encode([
             "error" => "Something went wrong inside" . $err->getFile() . " at line " . $err->getLine(),
@@ -98,7 +98,7 @@ function handleConferencePOST(mysqli $conn,$body,$customerID) {
         http_response_code(200);
         echo json_encode(["message" => 'Request registered successfully']);
     }
-    catch(mysqli_sql_exception $err) {
+    catch(Exception $err) {
         http_response_code(500);
         echo json_encode([
             "error" => "Something went wrong inside" . $err->getFile() . " at line " . $err->getLine(),
@@ -118,7 +118,7 @@ function handleTourismPOST(mysqli $conn,$body,$customerID) {
         http_response_code(200);
         echo json_encode(["message" => 'Request registered successfully']);
     }
-    catch(mysqli_sql_exception $err) {
+    catch(Exception $err) {
         http_response_code(500);
         echo json_encode([
             "error" => "Something went wrong inside" . $err->getFile() . " at line " . $err->getLine(),
@@ -139,7 +139,7 @@ function handleTransportPOST(mysqli $conn,$body,$customerID) {
         http_response_code(200);
         echo json_encode(["message" => 'Request registered successfully']);
     }
-    catch(mysqli_sql_exception $err) {
+    catch(Exception $err) {
         http_response_code(500);
         echo json_encode([
             "error" => "Something went wrong inside" . $err->getFile() . " at line " . $err->getLine(),

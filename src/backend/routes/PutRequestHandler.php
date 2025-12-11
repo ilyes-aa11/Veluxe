@@ -19,11 +19,13 @@ function handleRoomPUT(mysqli $conn,$request,string $action) {
                 $conn->execute_query($sql,[$request["req_id"]]);
 
                 $sql = "INSERT INTO room_app (room_id,start_date,end_date,cus_id)
-                VALUES (?,?,?,?,?)";
+                VALUES (?,?,?,?)";
     
                 $conn->execute_query($sql,
-                [$roomID,$request["room_type"],$request["start_date"],$request["end_date"],$request["cus_id"]]);
+                [$roomID,$request["start_date"],$request["end_date"],$request["cus_id"]]);
     
+                // compose and send an email
+                notifyCustomer($conn,$request,'room');
                 http_response_code(200);
                 echo json_encode([
                     "success" => true,
@@ -41,12 +43,12 @@ function handleRoomPUT(mysqli $conn,$request,string $action) {
             ]);
         }
     }
-    catch(mysqli_sql_exception $err) {
+    catch(Exception $err) {
         http_response_code(500);
         echo json_encode([
             "error" => "Something went wrong inside: " . $err->getFile() . " at line " . $err->getLine(),
             "errorMessage" => $err->getMessage()]);
-        exit;
+            exit;
     }
 }
 
@@ -88,12 +90,12 @@ function handleDiningPUT(mysqli $conn,$request,string $action) {
             ]);
         }
     }
-    catch(mysqli_sql_exception $err) {
+    catch(Exception $err) {
         http_response_code(500);
         echo json_encode([
             "error" => "Something went wrong inside: " . $err->getFile() . " at line " . $err->getLine(),
             "errorMessage" => $err->getMessage()]);
-        exit;
+            exit;
     }
 }
 
@@ -119,12 +121,12 @@ function handleSpaPUT(mysqli $conn,$request,string $action) {
             ]);
         }
     }
-    catch(mysqli_sql_exception $err) {
+    catch(Exception $err) {
         http_response_code(500);
         echo json_encode([
             "error" => "Something went wrong inside: " . $err->getFile() . " at line " . $err->getLine(),
             "errorMessage" => $err->getMessage()]);
-        exit;
+            exit;
     }
 }
 
@@ -151,7 +153,7 @@ function handleGymPUT(mysqli $conn,$request,string $action) {
             ]);
         }
     }
-    catch(mysqli_sql_exception $err) {
+    catch(Exception $err) {
         http_response_code(500);
         echo json_encode([
             "error" => "Something went wrong inside: " . $err->getFile() . " at line " . $err->getLine(),
@@ -195,7 +197,7 @@ function handleConferencePUT(mysqli $conn,$request,string $action) {
             ]);
         }
     }
-    catch(mysqli_sql_exception $err) {
+    catch(Exception $err) {
         http_response_code(500);
         echo json_encode([
             "error" => "Something went wrong inside: " . $err->getFile() . " at line " . $err->getLine(),
@@ -226,7 +228,7 @@ function handleTourismPUT(mysqli $conn,$request,string $action) {
             ]);
         }
     }
-    catch(mysqli_sql_exception $err) {
+    catch(Exception $err) {
         http_response_code(500);
         echo json_encode([
             "error" => "Something went wrong inside: " . $err->getFile() . " at line " . $err->getLine(),
@@ -272,7 +274,7 @@ function handleTransportPUT(mysqli $conn,$request,string $action) {
             ]);
         }
     }
-    catch(mysqli_sql_exception $err) {
+    catch(Exception $err) {
         http_response_code(500);
         echo json_encode([
             "error" => "Something went wrong inside: " . $err->getFile() . " at line " . $err->getLine(),

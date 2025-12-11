@@ -7,7 +7,7 @@ function getPendingRequestByID(mysqli $conn,string $category,int $id) {
         $res = $conn->execute_query($sql,[$id]);
         return $res->fetch_assoc();
     }
-    catch(mysqli_sql_exception $err) {
+    catch(Exception $err) {
         http_response_code(500);
         echo json_encode([
             "error" => "Something went wrong inside: " . $err->getFile() . " at line " . $err->getLine(),
@@ -33,7 +33,7 @@ function findAvailableRoom(mysqli $conn,string $startDate,string $endDate,string
         if($row === null) return null;
         return $row["room_id"];
     }
-    catch(mysqli_sql_exception $err) {
+    catch(Exception $err) {
         http_response_code(500);
         echo json_encode([
             "error" => "Something went wrong inside: " . $err->getFile() . " at line " . $err->getLine(),
@@ -55,7 +55,7 @@ function findAvailableConferenceRoom(mysqli $conn,string $date) {
         if($row == null) return null;
         return $row["room_id"];
     }
-    catch(mysqli_sql_exception $err) {
+    catch(Exception $err) {
         http_response_code(500);
         echo json_encode([
             "error" => "Something went wrong inside: " . $err->getFile() . " at line " . $err->getLine(),
@@ -83,7 +83,7 @@ function findAvailableTable(mysqli $conn,string $date,string $partySize) {
         if($table == null) return null;
         return $table["table_id"];
     }
-    catch(mysqli_sql_exception $err) {
+    catch(Exception $err) {
         http_response_code(500);
         echo json_encode([
             "error" => "Something went wrong inside: " . $err->getFile() . " at line " . $err->getLine(),
@@ -107,7 +107,7 @@ function findAvailableCar(mysqli $conn,string $date,string $type) {
         if($row == null) return null;
         return $row["car_id"];
     }
-    catch(mysqli_sql_exception $err) {
+    catch(Exception $err) {
         http_response_code(500);
         echo json_encode([
             "error" => "Something went wrong inside: " . $err->getFile() . " at line " . $err->getLine(),

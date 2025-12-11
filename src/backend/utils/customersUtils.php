@@ -8,7 +8,7 @@ function getCustomerID(mysqli $conn,string $ssn) : string|null {
         if($row == null) return null;
         return $row["cus_id"];
     }
-    catch(mysqli_sql_exception $err) {
+    catch(Exception $err) {
         http_response_code(500);
         echo json_encode([
             "error" => "Something went wrong inside: " . $err->getFile() . " at line " . $err->getLine(),
@@ -23,7 +23,7 @@ function getCustomerByID(mysqli $conn,int $id) {
         $res = $conn->execute_query($sql, [$id]);
         return $res->fetch_assoc();
     }
-    catch(mysqli_sql_exception $err) {
+    catch(Exception $err) {
         http_response_code(500);
         echo json_encode([
             "error" => "Something went wrong inside: " . $err->getFile() . " at line " . $err->getLine(),
@@ -38,7 +38,7 @@ function getAllCustomers(mysqli $conn) {
         $res = $conn->execute_query($sql);
         return $res->fetch_all(MYSQLI_ASSOC);
     }
-    catch(mysqli_sql_exception $err) {
+    catch(Exception $err) {
         http_response_code(500);
         echo json_encode([
             "error" => "Something went wrong inside: " . $err->getFile() . " at line " . $err->getLine(),
@@ -58,7 +58,7 @@ function createCustomer(mysqli $conn,string $ssn,string $firstName,string $lastN
 
         return $row["cus_id"];
     }
-    catch(mysqli_sql_exception $err) {
+    catch(Exception $err) {
         http_response_code(500);
         echo json_encode([
             "error" => "Something went wrong inside: " . $err->getFile() . " at line " . $err->getLine(),

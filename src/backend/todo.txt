@@ -1,2 +1,0 @@
-fix the the server directory initialization problem with the require inside mailSender.php
-finish notifyCustomer function inside mailSender.php

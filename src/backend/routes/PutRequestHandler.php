@@ -73,6 +73,7 @@ function handleDiningPUT(mysqli $conn,$request,string $action) {
                 $conn->execute_query($sql, 
                 [$tableID,$request["guest_num"],$request["preferred_date"],$request["cus_id"]]);
 
+                notifyCustomer($conn,$request,'dining');
                 http_response_code(200);
                 echo json_encode([
                     "success" => true,
@@ -106,6 +107,8 @@ function handleSpaPUT(mysqli $conn,$request,string $action) {
         if($action == "approve") {
             $sql = "INSERT INTO spa_app (reservation_date,cus_id)
             VALUES (?,?)";
+
+            notifyCustomer($conn,$request,'spa');
             $conn->execute_query($sql,[$request["preferred_date"],$request["cus_id"]]);
             http_response_code(200);
             echo json_encode([
@@ -139,6 +142,7 @@ function handleGymPUT(mysqli $conn,$request,string $action) {
             VALUES (?,?,?)";
             $conn->execute_query($sql, [$request["start_date"],$request["end_date"],$request["cus_id"]]);
 
+            notifyCustomer($conn,$request,'gym');
             http_response_code(200);
             echo json_encode([
                 "success" => true,
@@ -180,6 +184,8 @@ function handleConferencePUT(mysqli $conn,$request,string $action) {
                 $sql = "INSERT INTO conference_app (room_id,reservation_date,cus_id)
                 VALUES (?,?,?)";
                 $conn->execute_query($sql,[$roomID,$request["preferred_date"],$request["cus_id"]]);
+
+                notifyCustomer($conn,$request,'conference');
                 http_response_code(200);
                 echo json_encode([
                     "success" => true,
@@ -214,6 +220,7 @@ function handleTourismPUT(mysqli $conn,$request,string $action) {
             VALUES (?,?)";
             $conn->execute_query($sql,[$request["preferred_date"],$request["cus_id"]]);
 
+            notifyCustomer($conn,$request,'tourism');
             http_response_code(200);
             echo json_encode([
                 "success" => true,
@@ -254,8 +261,9 @@ function handleTransportPUT(mysqli $conn,$request,string $action) {
 
                 $sql = "INSERT INTO transport_app (car_id,reservation_date,cus_id)
                 VALUES (?,?,?)";
-                $conn->execute_query($sql,[$carID,$request["reservation_date"],$request["cus_id"]]);
+                $conn->execute_query($sql,[$carID,$request["preferred_date"],$request["cus_id"]]);
 
+                notifyCustomer($conn,$request,'transport');
                 http_response_code(200);
                 echo json_encode([
                     "success" => true,

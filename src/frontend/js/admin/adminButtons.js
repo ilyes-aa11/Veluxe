@@ -10,7 +10,7 @@ const rejectedCount = document.getElementById("rejected-req")
 const pendingCount = document.getElementById("pending-req") 
 const popUp = document.getElementById("pop-up")
 const popUpShadow = document.getElementById("body-shadow")
-
+const apiURL = "http://localhost:3000/api.php"
 
 // REGISTERING ALL THE BUTTON EVENTS
 for(let btn of approveBtn) {
@@ -33,46 +33,120 @@ for(let btn of removeBtn) {
 
 
 // CALLBACK FUNCTIONS DEFINITION
-function removeBtnHandler(btn) {
-    // get status
-    let status = btn.parentElement.previousElementSibling
-    if(totalCount) totalCount.textContent = Number(totalCount.textContent) - 1;
-    if(status.textContent === "Approved") {
-        if(approvedCount) approvedCount.textContent = Number(approvedCount.textContent) - 1;
-    }
-    else {
-        if(rejectedCount) rejectedCount.textContent = Number(rejectedCount.textContent) - 1;
-    }
-
-    // removing the row
-    btn.parentElement.parentElement.remove()
+export const adminBtnUtils = {
+    removeBtnHandler,
+    actionBtnHandler,
+    viewBtnHandler,
+    popUpBtnHandler
 }
 
-function actionBtnHandler(btn) {
+async function removeBtnHandler(btn) {
+    // get infos
+    let status = btn.parentElement.previousElementSibling
+    let statusText = status.textContent.toLowerCase()
+    let reqID = btn.parentElement.parentElement.firstElementChild.textContent
+    let reqCategory = btn.parentElement.parentElement.children[2].textContent.toLowerCase()
+    // make delete request to api
+    let resp = await fetch(`${apiURL}?category=${reqCategory}&status=${statusText}&id=${reqID}`, {method: 'DELETE'})
+    let data = await resp.json()
+    if(resp.status == 200) {
+        if(totalCount) totalCount.textContent = Number(totalCount.textContent) - 1;
+        if(status.textContent === "Approved") {
+            if(approvedCount) approvedCount.textContent = Number(approvedCount.textContent) - 1;
+        }
+        else {
+            if(rejectedCount) rejectedCount.textContent = Number(rejectedCount.textContent) - 1;
+        }
+    
+        // removing the row
+        btn.parentElement.parentElement.remove()
+    }
+    else {
+        window.alert(`Something went wrong with code: ${resp.status}`)
+        console.log(data.error)
+        console.log(data.errorMessage)
+    }
+}
+
+async function actionBtnHandler(btn) {
     let actionBar = btn.parentElement
-    let statusBar = btn.parentElement.previousElementSibling;
+    let statusBar = btn.parentElement.previousElementSibling
+    let reqCategory = String(btn.parentElement.previousElementSibling.previousElementSibling.previousElementSibling.textContent).toLowerCase()
+    let reqID = btn.parentElement.parentElement.firstElementChild.textContent
     if(btn.classList.contains("action-approve")) {
-        let rejectBtn = btn.nextElementSibling
-        statusBar.className = "status-approved"
-        statusBar.textContent = "Approved"
-        actionBar.removeChild(rejectBtn)
-        if(approvedCount) approvedCount.textContent = Number(approvedCount.textContent) + 1
+        let response = await fetch(apiURL,{
+            method: 'PUT',
+            headers: {
+                'Content-type': 'application/json'
+            },
+            body: JSON.stringify({
+                reqCategory,
+                reqID,
+                action: 'approve'
+            })
+        });
+        let data = await response.json()
+        if(response.status == 200) {
+            if(data.success == true) {
+                let rejectBtn = btn.nextElementSibling
+                statusBar.className = "status-approved"
+                statusBar.textContent = "Approved"
+                actionBar.removeChild(rejectBtn)
+                if(approvedCount) approvedCount.textContent = Number(approvedCount.textContent) + 1
+
+                if(pendingCount) pendingCount.textContent = Number(pendingCount.textContent) - 1;
+                actionBar.removeChild(btn)
+                // adding the Remove button to Action Bar
+                let removeBtn = document.createElement("button")
+                removeBtn.textContent = "Remove"
+                removeBtn.classList.add("action-btn", "action-remove")
+                removeBtn.addEventListener('click', () => {removeBtnHandler(removeBtn)})
+                actionBar.appendChild(removeBtn)
+            }
+            else {
+                window.alert(data.message)
+            }
+        }
+        else if(response.status == 400) {
+            window.alert("Something went wrong code: 400")
+            console.log(data.error)
+
+        }
+        else if(response.status == 500) {
+            window.alert("Internal server error code: 500")
+            console.log(data.error)
+            console.log(data.errorMessage)
+        }
+        else {
+            window.alert(`Something went wrong with error code = ${response.status}`)
+        }
     }
     else if(btn.classList.contains("action-reject")) {
-        let approveBtn = btn.previousElementSibling
-        statusBar.className = "status-rejected"
-        statusBar.textContent = "Rejected"
-        actionBar.removeChild(approveBtn)
-        rejectedCount.textContent = Number(rejectedCount.textContent) + 1
+        let response = await fetch(`${apiURL}?category=${reqCategory}&status=pending&id=${reqID}`,{method: 'DELETE'});
+        let data = await response.json();
+        if(response.status == 200) {
+            let approveBtn = btn.previousElementSibling
+            statusBar.className = "status-rejected"
+            statusBar.textContent = "Rejected"
+            actionBar.removeChild(approveBtn)
+            rejectedCount.textContent = Number(rejectedCount.textContent) + 1
+
+            if(pendingCount) pendingCount.textContent = Number(pendingCount.textContent) - 1;
+            actionBar.removeChild(btn)
+            // adding the Remove button to Action Bar
+            let removeBtn = document.createElement("button")
+            removeBtn.textContent = "Remove"
+            removeBtn.classList.add("action-btn", "action-remove")
+            removeBtn.addEventListener('click', () => {removeBtnHandler(removeBtn)})
+            actionBar.appendChild(removeBtn)
+        }
+        else {
+            window.alert(`Something went wrong error code: ${response.status}`)
+            console.log(data.error)
+            console.log(data.errorMessage)
+            return;
+        }
     }
-    if(pendingCount) pendingCount.textContent = Number(pendingCount.textContent) - 1;
-    actionBar.removeChild(btn)
-    // adding the Remove button to Action Bar
-    let removeBtn = document.createElement("button")
-    removeBtn.textContent = "Remove"
-    removeBtn.classList.add("action-btn", "action-remove")
-    removeBtn.addEventListener('click', () => {removeBtnHandler(removeBtn)})
-    actionBar.appendChild(removeBtn)
 }
 
 function viewBtnHandler(btn) {

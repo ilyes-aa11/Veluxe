@@ -229,7 +229,7 @@ a {
     padding: 0.5rem 1rem;
     border-bottom: 1px solid rgb(196, 193, 193);
     display: grid;
-    grid-template-columns: 10% 15% 15% 20% 10% 30%;
+    grid-template-columns: 18% 18% 24% 12% 28%;
     align-items: center;
     overflow-x:visible;
     transition: background-color 200ms ease;
@@ -247,7 +247,6 @@ a {
 .table-column-action {
     height: 100%;
     display: flex;
-    justify-content: flex-end;
     align-items: center;
     gap: 0.5rem;
 }
@@ -485,7 +484,7 @@ a {
 /* Responsive Design */
 @media screen and (max-width: 1200px) {
     .table-row {
-        grid-template-columns: 9% 15% 14% 19% 11% 32%;
+        grid-template-columns: 17% 17% 23% 12% 31%;
         font-size: 0.9rem;
     }
     
@@ -521,7 +520,7 @@ a {
     
     .table-row {
         font-size: 0.8rem;
-        grid-template-columns: 8% 14% 13% 18% 11% 36%;
+        grid-template-columns: 16% 16% 22% 12% 34%;
         padding: 0.5rem 0.5rem;
     }
     
@@ -579,7 +578,7 @@ a {
     }
     
     .table-row {
-        min-width: 800px;
+        min-width: 700px;
     }
     
     .titles h2 {

@@ -1,4 +1,8 @@
 <?php
+header("Access-Control-Allow-Origin: *");
+header("Access-Control-Allow-Methods: GET, POST, PUT, DELETE, OPTIONS");
+header("Access-Control-Allow-Headers: Content-Type, Authorization");
+header("Content-Type: application/json");
 
 include "database.php";
 include "./utils/customersUtils.php";
@@ -10,7 +14,6 @@ include "./routes/PutRequestHandler.php";
 include "./utils/mailSender.php";
 
 $method = $_SERVER['REQUEST_METHOD'];
-header('Content-Type: application/json');
 
 switch ($method) {
     case 'POST':
@@ -63,7 +66,7 @@ switch ($method) {
         switch ($reqCategory) {
             case 'all':
                 $reqStatus = $_GET["status"] ?? null;
-                if(!in_array($reqStatus,["pending","approved"],true)) {
+                if(!in_array($reqStatus,["pending","approved","all"],true)) {
                     http_response_code(400);
                     echo json_encode(["message" => "Invalid parameter status: '$reqStatus'"]);
                 }
@@ -79,7 +82,7 @@ switch ($method) {
             case 'tourism':
             case 'transport':
                 $reqStatus = $_GET["status"] ?? null;
-                if(!in_array($reqStatus,["pending","approved"],true)) {
+                if(!in_array($reqStatus,["pending","approved","all"],true)) {
                     http_response_code(400);
                     echo json_encode(["message" => "Invalid parameter $reqStatus"]);
                 }
@@ -116,7 +119,7 @@ switch ($method) {
         }
         if (!in_array($reqStatus, $reqStats, true)) {
             http_response_code(400);
-            echo json_encode(['error' => 'Invalid status parameter']);
+            echo json_encode(['error' => "Invalid status parameter $reqStatus"]);
             exit;
         }
         handlePendingRequestDELETE($conn,$reqCategory,$reqStatus,$reqID);
@@ -181,8 +184,11 @@ switch ($method) {
         }
         break;
 
+    case 'OPTIONS':
+        http_response_code(200);
+        break;
     default:
         http_response_code(405); // METHOD NOT ALLOWED
-        echo json_encode(['message' => "Unsupported HTTP request method type must be POST,GET,DELETE,PUT"]);
+        echo json_encode(['error' => "Unsupported HTTP request method type must be POST,GET,DELETE,PUT"]);
         break;
 }

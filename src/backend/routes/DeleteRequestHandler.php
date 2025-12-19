@@ -7,8 +7,6 @@ function handlePendingRequestDELETE(mysqli $conn,string $reqCategory,string $req
             $table .= "_req";
         else if($reqStatus == "approved")
             $table .= "_app";
-        else 
-            $table .= "_rjc";
         
         $sql = "DELETE FROM $table WHERE req_id = ?";
         $conn->execute_query($sql,[$reqID]);

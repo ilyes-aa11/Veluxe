@@ -164,12 +164,11 @@
             </div>
             <div class="table">
                 <div class="table-row">
-                    <p>Request ID</p>
                     <p>Guest Name</p>
                     <p>Service Type</p>
                     <p>Requested Date/Time</p>
                     <p>Status</p>
-                    <p style="text-align: right;">Actions</p>
+                    <p>Actions</p>
                 </div>
             </div>
             <div class="table">
@@ -276,6 +275,9 @@
         </div>
     </div>
 </body>
-<script src="../js/admin/loadRoomRequests.js"></script>
-<script src="../js/admin/adminButtons.js"></script>
+<script type="module" src="../js/admin/adminButtons.js"></script>
+<script type="module">
+    import { loadTypeRequests } from "../js/admin/loadRequest.js";
+    loadTypeRequests("room")
+</script>
 </html>

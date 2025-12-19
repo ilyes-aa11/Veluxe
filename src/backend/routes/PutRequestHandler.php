@@ -208,6 +208,10 @@ function handleConferencePUT(mysqli $conn,$request,string $action) {
         echo json_encode([
             "error" => "Something went wrong inside: " . $err->getFile() . " at line " . $err->getLine(),
             "errorMessage" => $err->getMessage()]);
+
+        error_log($err->getFile());
+        error_log($err->getLine());
+        error_log($err->getMessage());
         exit;
     }
 }

@@ -4,16 +4,25 @@ header("Access-Control-Allow-Methods: GET, POST, PUT, DELETE, OPTIONS");
 header("Access-Control-Allow-Headers: Content-Type, Authorization");
 header("Content-Type: application/json");
 
-include "database.php";
-include "./utils/customersUtils.php";
-include "./utils/servicesUtils.php";
-include "./routes/PostRequestHandler.php";
-include "./routes/GetRequestHandler.php";
-include "./routes/DeleteRequestHandler.php";
-include "./routes/PutRequestHandler.php";
-include "./utils/mailSender.php";
+include __DIR__ . "/database.php";
+include __DIR__ . "/utils/customersUtils.php";
+include __DIR__ . "/utils/servicesUtils.php";
+include __DIR__ . "/routes/PostRequestHandler.php";
+include __DIR__ . "/routes/GetRequestHandler.php";
+include __DIR__ . "/routes/DeleteRequestHandler.php";
+include __DIR__ . "/routes/PutRequestHandler.php";
+include __DIR__ . "/utils/mailSender.php";
 
 $method = $_SERVER['REQUEST_METHOD'];
+
+function authenticateAdmin() {
+    session_start();
+    if(!isset($_SESSION['ADMIN_AUTH']) || $_SESSION['ADMIN_AUTH'] != true) {
+        http_response_code(401);
+        echo json_encode(['message' => 'Only users with admin priviliges has access to this resource']);
+        exit;
+    }
+}
 
 switch ($method) {
     case 'POST':
@@ -56,6 +65,7 @@ switch ($method) {
         break;
 
     case 'GET':
+        authenticateAdmin();
         /* 
         for requests : ...../api.php?category=...&status=...
         for customers: .../api.php?category=customer&id=value|null
@@ -101,6 +111,7 @@ switch ($method) {
         break;
 
     case 'DELETE':
+        authenticateAdmin();
         // request url should be: ...../api.php?category=...&status=...&id=...
         $reqCategory = $_GET["category"] ?? null;
         $reqStatus = $_GET["status"] ?? null;
@@ -126,6 +137,7 @@ switch ($method) {
         break;
 
     case 'PUT':
+        authenticateAdmin();
         $rawBody = file_get_contents("php://input");
         $body = json_decode($rawBody,true);
 

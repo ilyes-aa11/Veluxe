@@ -10,7 +10,8 @@ const rejectedCount = document.getElementById("rejected-req")
 const pendingCount = document.getElementById("pending-req") 
 const popUp = document.getElementById("pop-up")
 const popUpShadow = document.getElementById("body-shadow")
-const apiURL = "http://localhost:3000/api.php"
+const apiURL = "http://localhost:3000/backend/api.php"
+const logoutURL = "http://localhost:3000/backend/logout.php"
 
 // REGISTERING ALL THE BUTTON EVENTS
 for(let btn of approveBtn) {
@@ -23,11 +24,12 @@ for(let btn of viewBtn) {
     btn.addEventListener('click', () => {viewBtnHandler(btn)})
 }
 for(let btn of popUpBtn) {
-    btn.addEventListener('click',() => {popUpBtnHandler(btn)})
+    btn.addEventListener('click',popUpBtnHandler)
 }
 for(let btn of removeBtn) {
     btn.addEventListener('click', () => {removeBtnHandler(btn)})
 }
+logoutBtn.addEventListener('click',logoutBtnHandler)
 ////////////////////
 
 
@@ -172,7 +174,19 @@ function viewBtnHandler(btn) {
     document.getElementById('req-date-time').lastElementChild.textContent = requestDate
 }
 
-function popUpBtnHandler(btn) {
+function popUpBtnHandler() {
     popUp.style.display = "none"
     popUpShadow.style.display = "none"
+}
+
+async function logoutBtnHandler() {
+    fetch(logoutURL,{method: 'GET'})
+    .then(res => {
+        if(res.ok && res.redirected) {
+            window.location.href = res.url
+        }
+    })
+    .catch(err => {
+        console.error(err)
+    })
 }

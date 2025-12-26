@@ -15,6 +15,8 @@ function handleRoomPUT(mysqli $conn,$request,string $action) {
             }
             
             else {
+                $conn->begin_transaction();
+
                 $sql = "DELETE FROM room_req WHERE req_id = ?";
                 $conn->execute_query($sql,[$request["req_id"]]);
 
@@ -24,6 +26,7 @@ function handleRoomPUT(mysqli $conn,$request,string $action) {
                 $conn->execute_query($sql,
                 [$roomID,$request["start_date"],$request["end_date"],$request["cus_id"]]);
     
+                $conn->commit();
                 // compose and send an email
                 notifyCustomer($conn,$request,'room');
                 http_response_code(200);
@@ -34,8 +37,10 @@ function handleRoomPUT(mysqli $conn,$request,string $action) {
             }
         }
         else {
+            $conn->begin_transaction();
             $sql = "DELETE FROM room_req WHERE req_id = ?";
             $conn->execute_query($sql,[$request["req_id"]]);
+            $conn->commit();
             http_response_code(200);
             echo json_encode([
                 "success" => true,
@@ -44,6 +49,7 @@ function handleRoomPUT(mysqli $conn,$request,string $action) {
         }
     }
     catch(Exception $err) {
+        $conn->rollback();
         http_response_code(500);
         echo json_encode([
             "error" => "Something went wrong inside: " . $err->getFile() . " at line " . $err->getLine(),
@@ -65,6 +71,8 @@ function handleDiningPUT(mysqli $conn,$request,string $action) {
             }
 
             else {
+                $conn->begin_transaction();
+
                 $sql = "DELETE FROM dining_req WHERE req_id = ?";
                 $conn->execute_query($sql,[$request["req_id"]]);
 
@@ -73,6 +81,7 @@ function handleDiningPUT(mysqli $conn,$request,string $action) {
                 $conn->execute_query($sql, 
                 [$tableID,$request["guest_num"],$request["preferred_date"],$request["cus_id"]]);
 
+                $conn->commit();
                 notifyCustomer($conn,$request,'dining');
                 http_response_code(200);
                 echo json_encode([
@@ -82,8 +91,10 @@ function handleDiningPUT(mysqli $conn,$request,string $action) {
             }
         }
         else {
+            $conn->begin_transaction();
             $sql = "DELETE FROM dining_req WHERE req_id = ?";
             $conn->execute_query($sql,[$request["req_id"]]);
+            $conn->commit();
             http_response_code(200);
             echo json_encode([
                 "success" => true,
@@ -92,6 +103,7 @@ function handleDiningPUT(mysqli $conn,$request,string $action) {
         }
     }
     catch(Exception $err) {
+        $conn->rollback();
         http_response_code(500);
         echo json_encode([
             "error" => "Something went wrong inside: " . $err->getFile() . " at line " . $err->getLine(),
@@ -102,14 +114,18 @@ function handleDiningPUT(mysqli $conn,$request,string $action) {
 
 function handleSpaPUT(mysqli $conn,$request,string $action) {
     try {
-        $sql = "DELETE FROM spa_req WHERE req_id = ?";
-        $conn->execute_query($sql,[$request["req_id"]]);
         if($action == "approve") {
+            $conn->begin_transaction();
+
+            $sql = "DELETE FROM spa_req WHERE req_id = ?";
+            $conn->execute_query($sql,[$request["req_id"]]);
+
             $sql = "INSERT INTO spa_app (reservation_date,cus_id)
             VALUES (?,?)";
-
-            notifyCustomer($conn,$request,'spa');
             $conn->execute_query($sql,[$request["preferred_date"],$request["cus_id"]]);
+
+            $conn->commit();
+            notifyCustomer($conn,$request,'spa');
             http_response_code(200);
             echo json_encode([
                 "success" => true,
@@ -117,6 +133,11 @@ function handleSpaPUT(mysqli $conn,$request,string $action) {
             ]);
         }
         else {
+            $conn->begin_transaction();
+            $sql = "DELETE FROM spa_req WHERE req_id = ?";
+            $conn->execute_query($sql,[$request["req_id"]]);
+            $conn->commit();
+
             http_response_code(200);
             echo json_encode([
                 "success" => true,
@@ -125,6 +146,7 @@ function handleSpaPUT(mysqli $conn,$request,string $action) {
         }
     }
     catch(Exception $err) {
+        $conn->rollback();
         http_response_code(500);
         echo json_encode([
             "error" => "Something went wrong inside: " . $err->getFile() . " at line " . $err->getLine(),
@@ -135,13 +157,17 @@ function handleSpaPUT(mysqli $conn,$request,string $action) {
 
 function handleGymPUT(mysqli $conn,$request,string $action) {
     try {
-        $sql = "DELETE FROM gym_req WHERE req_id = ?";
-        $conn->execute_query($sql, [$request["req_id"]]);
         if($action == "approve") {
+            $conn->begin_transaction();
+
+            $sql = "DELETE FROM gym_req WHERE req_id = ?";
+            $conn->execute_query($sql, [$request["req_id"]]);
+
             $sql = "INSERT INTO gym_app (start_date,end_date,cus_id)
             VALUES (?,?,?)";
             $conn->execute_query($sql, [$request["start_date"],$request["end_date"],$request["cus_id"]]);
 
+            $conn->commit();
             notifyCustomer($conn,$request,'gym');
             http_response_code(200);
             echo json_encode([
@@ -150,6 +176,11 @@ function handleGymPUT(mysqli $conn,$request,string $action) {
             ]);
         }
         else {
+            $conn->begin_transaction();
+            $sql = "DELETE FROM gym_req WHERE req_id = ?";
+            $conn->execute_query($sql, [$request["req_id"]]);
+            $conn->commit();
+
             http_response_code(200);
             echo json_encode([
                 "success" => true,
@@ -158,6 +189,7 @@ function handleGymPUT(mysqli $conn,$request,string $action) {
         }
     }
     catch(Exception $err) {
+        $conn->rollback();
         http_response_code(500);
         echo json_encode([
             "error" => "Something went wrong inside: " . $err->getFile() . " at line " . $err->getLine(),
@@ -178,6 +210,8 @@ function handleConferencePUT(mysqli $conn,$request,string $action) {
                 ]);
             }
             else {
+                $conn->begin_transaction();
+
                 $sql = "DELETE FROM conference_req WHERE req_id = ?";
                 $conn->execute_query($sql,[$request["req_id"]]);
 
@@ -185,6 +219,7 @@ function handleConferencePUT(mysqli $conn,$request,string $action) {
                 VALUES (?,?,?)";
                 $conn->execute_query($sql,[$roomID,$request["preferred_date"],$request["cus_id"]]);
 
+                $conn->commit();
                 notifyCustomer($conn,$request,'conference');
                 http_response_code(200);
                 echo json_encode([
@@ -194,8 +229,10 @@ function handleConferencePUT(mysqli $conn,$request,string $action) {
             }
         }
         else {
+            $conn->begin_transaction();
             $sql = "DELETE FROM conference_req WHERE req_id = ?";
             $conn->execute_query($sql,[$request["req_id"]]);
+            $conn->commit();
             http_response_code(200);
             echo json_encode([
                 "success" => true,
@@ -204,6 +241,7 @@ function handleConferencePUT(mysqli $conn,$request,string $action) {
         }
     }
     catch(Exception $err) {
+        $conn->rollback();
         http_response_code(500);
         echo json_encode([
             "error" => "Something went wrong inside: " . $err->getFile() . " at line " . $err->getLine(),
@@ -218,12 +256,15 @@ function handleConferencePUT(mysqli $conn,$request,string $action) {
 
 function handleTourismPUT(mysqli $conn,$request,string $action) {
     try {
-        $conn->execute_query("DELETE FROM tourism_req WHERE req_id = ?",[$request["req_id"]]);
         if($action == "approve") {
+            $conn->begin_transaction();
+
+            $conn->execute_query("DELETE FROM tourism_req WHERE req_id = ?",[$request["req_id"]]);
             $sql = "INSERT INTO tourism_app (reservation_date,cus_id)
             VALUES (?,?)";
             $conn->execute_query($sql,[$request["preferred_date"],$request["cus_id"]]);
 
+            $conn->commit();
             notifyCustomer($conn,$request,'tourism');
             http_response_code(200);
             echo json_encode([
@@ -232,6 +273,9 @@ function handleTourismPUT(mysqli $conn,$request,string $action) {
             ]);
         }
         else {
+            $conn->begin_transaction();
+            $conn->execute_query("DELETE FROM tourism_req WHERE req_id = ?",[$request["req_id"]]);
+            $conn->commit();
             http_response_code(200);
             echo json_encode([
                 "success" => true,
@@ -240,6 +284,7 @@ function handleTourismPUT(mysqli $conn,$request,string $action) {
         }
     }
     catch(Exception $err) {
+        $conn->rollback();
         http_response_code(500);
         echo json_encode([
             "error" => "Something went wrong inside: " . $err->getFile() . " at line " . $err->getLine(),
@@ -260,6 +305,8 @@ function handleTransportPUT(mysqli $conn,$request,string $action) {
                 ]);
             }
             else {
+                $conn->begin_transaction();
+
                 $sql = "DELETE FROM transport_req WHERE req_id = ?";
                 $conn->execute_query($sql,[$request["req_id"]]);
 
@@ -267,6 +314,7 @@ function handleTransportPUT(mysqli $conn,$request,string $action) {
                 VALUES (?,?,?)";
                 $conn->execute_query($sql,[$carID,$request["preferred_date"],$request["cus_id"]]);
 
+                $conn->commit();
                 notifyCustomer($conn,$request,'transport');
                 http_response_code(200);
                 echo json_encode([
@@ -276,8 +324,10 @@ function handleTransportPUT(mysqli $conn,$request,string $action) {
             }
         }
         else {
+            $conn->begin_transaction();
             $sql = "DELETE FROM transport_req WHERE req_id = ?";
             $conn->execute_query($sql,[$request["req_id"]]);
+            $conn->commit();
 
             http_response_code(200);
             echo json_encode([
@@ -287,6 +337,7 @@ function handleTransportPUT(mysqli $conn,$request,string $action) {
         }
     }
     catch(Exception $err) {
+        $conn->rollback();
         http_response_code(500);
         echo json_encode([
             "error" => "Something went wrong inside: " . $err->getFile() . " at line " . $err->getLine(),

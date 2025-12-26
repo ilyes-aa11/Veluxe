@@ -1,12 +1,14 @@
-document.getElementById('loginForm').addEventListener('submit', function (e) {
+const form = document.getElementById('loginForm')
+
+form.addEventListener('submit', function (e) {
     e.preventDefault();
-    const email = "veluxe@gmail.com"
-    const password = "1234"
+    const email = "veluxehotel@gmail.com"
+    const password = "admin1234"
     const emailValue = document.getElementById('email').value;
     const passwordValue = document.getElementById('password').value;
 
     if (emailValue == email && passwordValue == password) {
-        window.location.href = 'adminDashboard.html'
+        form.submit()
     }
     else {
         alert('Wrong password or email. Try again!')

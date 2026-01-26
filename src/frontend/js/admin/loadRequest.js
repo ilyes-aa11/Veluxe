@@ -5,10 +5,11 @@ const totalCountEl = document.getElementById("total-req");
 const pendingCountEl = document.getElementById("pending-req");
 const approvedCountEl = document.getElementById("approved-req");
 const rejectedCountEl = document.getElementById("rejected-req");
+const apiURL = "http://localhost:3000/backend/api.php"
 
 async function fetchRequests(type,status) {
     try {
-        let response = await fetch(`http://localhost:3000/api.php?category=${type}&status=${status}`)
+        let response = await fetch(`${apiURL}?category=${type}&status=${status}`)
         if(response.ok) {
             let data = await response.json()
             return data;
@@ -26,6 +27,7 @@ export function loadTypeRequests(requestCategory) {
             let row = document.createElement("div")
             row.className = "table-row"
             let reqID = document.createElement("p")
+            let cusID = document.createElement("p")
             let cusName = document.createElement("p")
             let serviceType = document.createElement("p")
             let reqDate = document.createElement("p")
@@ -35,6 +37,8 @@ export function loadTypeRequests(requestCategory) {
 
             reqID.textContent = req.req_id
             reqID.style.display = 'none'
+            cusID.textContent = req.cus_id;
+            cusID.style.display = "none"
             cusName.textContent = req.last_name + ' ' + req.first_name
             serviceType.className = `service-type-${requestCategory}`
             serviceType.textContent = requestCategory.charAt(0).toUpperCase() + requestCategory.slice(1)
@@ -54,7 +58,7 @@ export function loadTypeRequests(requestCategory) {
             actionHolder.append(viewBtn, approveBtn, rejectBtn)
             if (pendingCountEl) pendingCountEl.textContent = Number(pendingCountEl.textContent || 0) + 1
             totalCountEl.textContent = Number(totalCountEl.textContent) + 1
-            row.append(reqID, cusName, serviceType, reqDate, status, actionHolder)
+            row.append(reqID, cusID, cusName, serviceType, reqDate, status, actionHolder)
             table.appendChild(row)
         }
     })
@@ -77,6 +81,7 @@ export function loadTypeRequests(requestCategory) {
             let row = document.createElement("div")
             row.className = "table-row"
             let reqID = document.createElement("p")
+            let cusID = document.createElement("p")
             let cusName = document.createElement("p")
             let serviceType = document.createElement("p")
             let reqDate = document.createElement("p")
@@ -86,6 +91,8 @@ export function loadTypeRequests(requestCategory) {
 
             reqID.textContent = req.req_id
             reqID.style.display = 'none'
+            cusID.textContent = req.cus_id;
+            cusID.style.display = 'none'
             cusName.textContent = req.last_name + ' ' + req.first_name
             serviceType.className = `service-type-${requestCategory}`
             serviceType.textContent = requestCategory.charAt(0).toUpperCase() + requestCategory.slice(1)
@@ -96,13 +103,11 @@ export function loadTypeRequests(requestCategory) {
 
             status.className = 'status-approved'
             status.textContent = 'Approved'
-            let removeBtn = document.createElement('button')
-            removeBtn.classList.add('action-btn', 'action-remove')
-            removeBtn.textContent = 'Remove'
-            actionHolder.append(viewBtn, removeBtn)
+            
+            actionHolder.append(viewBtn)
             if (approvedCountEl) approvedCountEl.textContent = Number(approvedCountEl.textContent || 0) + 1
             totalCountEl.textContent = Number(totalCountEl.textContent) + 1
-            row.append(reqID, cusName, serviceType, reqDate, status, actionHolder)
+            row.append(reqID, cusID, cusName, serviceType, reqDate, status, actionHolder)
             table.appendChild(row)
         }
     })
@@ -123,6 +128,7 @@ export function loadAllRequests() {
             let row = document.createElement("div")
             row.className = "table-row"
             let reqID = document.createElement("p")
+            let cusID = document.createElement("p")
             let cusName = document.createElement("p")
             let serviceType = document.createElement("p")
             let reqDate = document.createElement("p")
@@ -132,6 +138,8 @@ export function loadAllRequests() {
 
             reqID.textContent = req.req_id
             reqID.style.display = 'none'
+            cusID.textContent = req.cus_id;
+            cusID.style.display = 'none'
             cusName.textContent = req.last_name + ' ' + req.first_name
             serviceType.className = `service-type-${req.req_category}`
             serviceType.textContent = req.req_category.charAt(0).toUpperCase() + req.req_category.slice(1)
@@ -151,7 +159,7 @@ export function loadAllRequests() {
             actionHolder.append(viewBtn, approveBtn, rejectBtn)
             if (pendingCountEl) pendingCountEl.textContent = Number(pendingCountEl.textContent || 0) + 1
             totalCountEl.textContent = Number(totalCountEl.textContent) + 1
-            row.append(reqID, cusName, serviceType, reqDate, status, actionHolder)
+            row.append(reqID, cusID, cusName, serviceType, reqDate, status, actionHolder)
             table.appendChild(row)
         }
     })
@@ -174,6 +182,7 @@ export function loadAllRequests() {
             let row = document.createElement("div")
             row.className = "table-row"
             let reqID = document.createElement("p")
+            let cusID = document.createElement("p")
             let cusName = document.createElement("p")
             let serviceType = document.createElement("p")
             let reqDate = document.createElement("p")
@@ -183,6 +192,8 @@ export function loadAllRequests() {
 
             reqID.textContent = req.req_id
             reqID.style.display = 'none'
+            cusID.textContent = req.cus_id;
+            cusID.style.display = 'none'
             cusName.textContent = req.last_name + ' ' + req.first_name
             serviceType.className = `service-type-${req.req_category}`
             serviceType.textContent = req.req_category.charAt(0).toUpperCase() + req.req_category.slice(1)
@@ -193,13 +204,11 @@ export function loadAllRequests() {
 
             status.className = 'status-approved'
             status.textContent = 'Approved'
-            let removeBtn = document.createElement('button')
-            removeBtn.classList.add('action-btn', 'action-remove')
-            removeBtn.textContent = 'Remove'
-            actionHolder.append(viewBtn, removeBtn)
+
+            actionHolder.append(viewBtn)
             if (approvedCountEl) approvedCountEl.textContent = Number(approvedCountEl.textContent || 0) + 1
             totalCountEl.textContent = Number(totalCountEl.textContent) + 1
-            row.append(reqID, cusName, serviceType, reqDate, status, actionHolder)
+            row.append(reqID, cusID, cusName, serviceType, reqDate, status, actionHolder)
             table.appendChild(row)
         }
     })

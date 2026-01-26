@@ -4,25 +4,17 @@ header("Access-Control-Allow-Methods: GET, POST, PUT, DELETE, OPTIONS");
 header("Access-Control-Allow-Headers: Content-Type, Authorization");
 header("Content-Type: application/json");
 
-include __DIR__ . "/database.php";
-include __DIR__ . "/utils/customersUtils.php";
-include __DIR__ . "/utils/servicesUtils.php";
-include __DIR__ . "/routes/PostRequestHandler.php";
-include __DIR__ . "/routes/GetRequestHandler.php";
-include __DIR__ . "/routes/DeleteRequestHandler.php";
-include __DIR__ . "/routes/PutRequestHandler.php";
-include __DIR__ . "/utils/mailSender.php";
+require_once __DIR__ . "/database.php";
+require_once __DIR__ . "/utils/customersUtils.php";
+require_once __DIR__ . "/utils/servicesUtils.php";
+require_once __DIR__ . "/routes/PostRequestHandler.php";
+require_once __DIR__ . "/routes/GetRequestHandler.php";
+require_once __DIR__ . "/routes/DeleteRequestHandler.php";
+require_once __DIR__ . "/routes/PutRequestHandler.php";
+require_once __DIR__ . "/utils/mailSender.php";
+require_once __DIR__ . "/utils/auth.php";
 
 $method = $_SERVER['REQUEST_METHOD'];
-
-function authenticateAdmin() {
-    session_start();
-    if(!isset($_SESSION['ADMIN_AUTH']) || $_SESSION['ADMIN_AUTH'] != true) {
-        http_response_code(401);
-        echo json_encode(['message' => 'Only users with admin priviliges has access to this resource']);
-        exit;
-    }
-}
 
 switch ($method) {
     case 'POST':
@@ -67,11 +59,25 @@ switch ($method) {
     case 'GET':
         authenticateAdmin();
         /* 
-        for requests : ...../api.php?category=...&status=...
-        for customers: .../api.php?category=customer&id=value|null
+        for requests : /api.php?category=...&status=...
+
+        for customers: /api.php?category=customer&id=value|null
         to get all customers dont specify a value for id
+
+        for dining tables: /api.php?category=table&status=available|reserved
+
+        for hotel rooms: /api.php?category=hotelroom&status=available|reserved
+
+        for conference rooms /api.php?category=conferenceroom&status=available|reserved
+
+        for transport cars /api.php?category=car&status=available|reserved
         */
-        $reqCategory = $_GET["category"];
+        if(isset($_GET["category"])) {
+            $reqCategory = $_GET["category"];
+        }
+        else {
+            $reqCategory = null;
+        }
 
         switch ($reqCategory) {
             case 'all':
@@ -102,6 +108,58 @@ switch ($method) {
                 break;
             case 'customer':
                 handleCustomerGET($conn,$_GET['id'] ?? null);
+                break;
+            case 'table':
+                $status = $_GET["status"];
+                if($status == "available") {
+                    handleAvailableTableGET($conn);
+                }
+                else if($status == "reserved") {
+                    handleReservedTableGET($conn);
+                }
+                else {
+                    http_response_code(400);
+                    echo json_encode(["error" => "Invalid query parameter status: " . $status]);
+                }
+                break;
+            case 'hotelroom':
+                $status = $_GET["status"];
+                if($status == "available") {
+                    handleAvailableRoomGET($conn);
+                }
+                else if($status == "reserved") {
+                    handleReservedRoomGET($conn);
+                }
+                else {
+                    http_response_code(400);
+                    echo json_encode(["error" => "Invalid query parameter status: " . $status]);
+                }
+                break;
+            case 'conferenceroom':
+                $status = $_GET["status"];
+                if($status == "available") {
+                    handleAvailableConferenceRoomGET($conn);
+                }
+                else if($status == "reserved") {
+                    handleReservedConferenceRoomGET($conn);
+                }
+                else {
+                    http_response_code(400);
+                    echo json_encode(["error" => "Invalid query parameter status: " . $status]);
+                }
+                break;
+            case 'car':
+                $status = $_GET["status"];
+                if($status == "available") {
+                    handleAvailableCarGET($conn);
+                }
+                else if($status == "reserved") {
+                    handleReservedCarGET($conn);
+                }
+                else {
+                    http_response_code(400);
+                    echo json_encode(["error" => "Invalid query parameter status: " . $status]);
+                }
                 break;
             default:
                 http_response_code(400);

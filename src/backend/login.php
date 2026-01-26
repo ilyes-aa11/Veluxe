@@ -17,7 +17,7 @@ else {
         session_start();
         $_SESSION['ADMIN_AUTH'] = true;
         
-        header("Location: http://$url/frontend/html/adminDashboard.html",true,302);
+        header("Location: http://$url/frontend/html/adminDashboard.php",true,302);
     }
     else {
         http_response_code(401);

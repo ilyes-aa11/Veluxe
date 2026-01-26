@@ -31,12 +31,12 @@ function handleAllRequestGET(mysqli $conn,string $status) { // gets all the pend
         foreach($tableNames as $table) {
             $reqCategory = explode('_', $table)[0];
             if($status == "pending") {
-                $sql = "SELECT '$reqCategory' AS req_category, req_id, creation_date, notes, $table.cus_id, first_name, last_name, email, phone_number
+                $sql = "SELECT '$reqCategory' AS req_category, req_id, creation_date, notes, $table.cus_id, ssn, first_name, last_name, email, phone_number
                 FROM $table JOIN customers
                 ON $table.cus_id = customers.cus_id";
             }
             else {
-                $sql = "SELECT '$reqCategory' AS req_category, req_id, approved_date, $table.cus_id, first_name, last_name, email, phone_number
+                $sql = "SELECT '$reqCategory' AS req_category, req_id, approved_date, $table.cus_id, ssn, first_name, last_name, email, phone_number
                 FROM $table JOIN customers
                 ON $table.cus_id = customers.cus_id";
             }
@@ -65,6 +65,180 @@ function handleCustomerGET(mysqli $conn,?int $cusID = null) {
         else {
             $rows = getCustomerByID($conn,$cusID);
         }
+        http_response_code(200);
+        echo json_encode($rows);
+    }
+    catch(Exception $err) {
+        http_response_code(500);
+        echo json_encode([
+            "error" => "Something went wrong inside: " . $err->getFile() . " at line " . $err->getLine(),
+            "errorMessage" => $err->getMessage()]);
+    }
+}
+
+function handleReservedTableGET(mysqli $conn) {
+    try {
+        $sql = "SELECT dt.table_id, dt.capacity, da.reservation_date, c.last_name, c.first_name
+        FROM dining_table dt 
+        JOIN dining_app da ON dt.table_id = da.table_id
+        JOIN customers c ON da.cus_id = c.cus_id";
+
+        $res = $conn->execute_query($sql);
+        $rows = $res->fetch_all(MYSQLI_ASSOC);
+
+        http_response_code(200);
+        echo json_encode($rows);
+    }
+    catch(Exception $err) {
+        http_response_code(500);
+        echo json_encode([
+            "error" => "Something went wrong inside: " . $err->getFile() . " at line " . $err->getLine(),
+            "errorMessage" => $err->getMessage()]);
+    }
+}
+
+function handleAvailableTableGET(mysqli $conn) {
+    try {
+        $sql = "SELECT table_id, capacity
+        FROM dining_table dt
+        WHERE NOT EXISTS (
+            SELECT 1 
+            FROM dining_app 
+            WHERE table_id = dt.table_id
+        )";
+
+        $res = $conn->execute_query($sql);
+        $rows = $res->fetch_all(MYSQLI_ASSOC);
+
+        http_response_code(200);
+        echo json_encode($rows);
+    }
+    catch(Exception $err) {
+        http_response_code(500);
+        echo json_encode([
+            "error" => "Something went wrong inside: " . $err->getFile() . " at line " . $err->getLine(),
+            "errorMessage" => $err->getMessage()]);
+    }
+}
+
+function handleReservedRoomGET(mysqli $conn) {
+    try {
+        $sql = "SELECT r.room_id, r.room_type, ra.start_date, ra.end_date, c.last_name, c.first_name 
+        FROM room r
+        JOIN room_app ra ON r.room_id = ra.room_id
+        JOIN customers c ON ra.cus_id = c.cus_id";
+
+        $res = $conn->execute_query($sql);
+        $rows = $res->fetch_all(MYSQLI_ASSOC);
+
+        http_response_code(200);
+        echo json_encode($rows);
+    }
+    catch(Exception $err) {
+        http_response_code(500);
+        echo json_encode([
+            "error" => "Something went wrong inside: " . $err->getFile() . " at line " . $err->getLine(),
+            "errorMessage" => $err->getMessage()]);
+    }
+}
+
+function handleAvailableRoomGET(mysqli $conn) {
+    try {
+        $sql = "SELECT room_id, room_type FROM room r
+        WHERE NOT EXISTS (
+            SELECT 1 FROM room_app
+            WHERE room_id = r.room_id
+        )";
+
+        $res = $conn->execute_query($sql);
+        $rows = $res->fetch_all(MYSQLI_ASSOC);
+
+        http_response_code(200);
+        echo json_encode($rows);
+    }
+    catch(Exception $err) {
+        http_response_code(500);
+        echo json_encode([
+            "error" => "Something went wrong inside: " . $err->getFile() . " at line " . $err->getLine(),
+            "errorMessage" => $err->getMessage()]);
+    }
+}
+
+function handleAvailableConferenceRoomGET(mysqli $conn) {
+    try {
+        $sql = "SELECT room_id FROM conference_room cr
+        WHERE NOT EXISTS (
+            SELECT 1 FROM conference_app
+            WHERE room_id = cr.room_id
+        )";
+
+        $res = $conn->execute_query($sql);
+        $rows = $res->fetch_all(MYSQLI_ASSOC);
+
+        http_response_code(200);
+        echo json_encode($rows);
+    }
+    catch(Exception $err) {
+        http_response_code(500);
+        echo json_encode([
+            "error" => "Something went wrong inside: " . $err->getFile() . " at line " . $err->getLine(),
+            "errorMessage" => $err->getMessage()]);
+    }
+}
+
+function handleReservedConferenceRoomGET(mysqli $conn) {
+    try {
+        $sql = "SELECT cr.room_id, ca.reservation_date, c.last_name, c.first_name
+        FROM conference_room cr
+        JOIN conference_app ca ON cr.room_id = ca.room_id
+        JOIN customers c ON ca.cus_id = c.cus_id";
+
+        $res = $conn->execute_query($sql);
+        $rows = $res->fetch_all(MYSQLI_ASSOC);
+
+        http_response_code(200);
+        echo json_encode($rows);
+    }
+    catch(Exception $err) {
+        http_response_code(500);
+        echo json_encode([
+            "error" => "Something went wrong inside: " . $err->getFile() . " at line " . $err->getLine(),
+            "errorMessage" => $err->getMessage()]);
+    }
+}
+
+function handleAvailableCarGET(mysqli $conn) {
+    try {
+        $sql = "SELECT car_id, car_type FROM car cr
+        WHERE NOT EXISTS (
+            SELECT 1 FROM transport_app
+            WHERE car_id = cr.car_id
+        )";
+
+        $res = $conn->execute_query($sql);
+        $rows = $res->fetch_all(MYSQLI_ASSOC);
+
+        http_response_code(200);
+        echo json_encode($rows);
+    }
+    catch(Exception $err) {
+        http_response_code(500);
+        echo json_encode([
+            "error" => "Something went wrong inside: " . $err->getFile() . " at line " . $err->getLine(),
+            "errorMessage" => $err->getMessage()]);
+    }
+}
+
+function handleReservedCarGET(mysqli $conn) {
+    try {
+        $sql = "SELECT cr.car_id, cr.car_type, ta.reservation_date, c.last_name, c.first_name
+        FROM car cr
+        JOIN transport_app ta ON cr.car_id = ta.car_id
+        JOIN customers c ON ta.cus_id = c.cus_id";
+
+        $res = $conn->execute_query($sql);
+        $rows = $res->fetch_all(MYSQLI_ASSOC);
+
         http_response_code(200);
         echo json_encode($rows);
     }

@@ -43,31 +43,7 @@ export const adminBtnUtils = {
 }
 
 async function removeBtnHandler(btn) {
-    // get infos
-    let status = btn.parentElement.previousElementSibling
-    let statusText = status.textContent.toLowerCase()
-    let reqID = btn.parentElement.parentElement.firstElementChild.textContent
-    let reqCategory = btn.parentElement.parentElement.children[2].textContent.toLowerCase()
-    // make delete request to api
-    let resp = await fetch(`${apiURL}?category=${reqCategory}&status=${statusText}&id=${reqID}`, {method: 'DELETE'})
-    let data = await resp.json()
-    if(resp.status == 200) {
-        if(totalCount) totalCount.textContent = Number(totalCount.textContent) - 1;
-        if(status.textContent === "Approved") {
-            if(approvedCount) approvedCount.textContent = Number(approvedCount.textContent) - 1;
-        }
-        else {
-            if(rejectedCount) rejectedCount.textContent = Number(rejectedCount.textContent) - 1;
-        }
-    
-        // removing the row
-        btn.parentElement.parentElement.remove()
-    }
-    else {
-        window.alert(`Something went wrong with code: ${resp.status}`)
-        console.log(data.error)
-        console.log(data.errorMessage)
-    }
+    btn.parentElement.parentElement.remove()
 }
 
 async function actionBtnHandler(btn) {
@@ -99,10 +75,10 @@ async function actionBtnHandler(btn) {
                 if(pendingCount) pendingCount.textContent = Number(pendingCount.textContent) - 1;
                 actionBar.removeChild(btn)
                 // adding the Remove button to Action Bar
-                let removeBtn = document.createElement("button")
-                removeBtn.textContent = "Remove"
-                removeBtn.classList.add("action-btn", "action-remove")
-                removeBtn.addEventListener('click', () => {removeBtnHandler(removeBtn)})
+                // let removeBtn = document.createElement("button")
+                // removeBtn.textContent = "Remove"
+                // removeBtn.classList.add("action-btn", "action-remove")
+                // removeBtn.addEventListener('click', () => {removeBtnHandler(removeBtn)})
                 actionBar.appendChild(removeBtn)
             }
             else {
@@ -151,14 +127,22 @@ async function actionBtnHandler(btn) {
     }
 }
 
-function viewBtnHandler(btn) {
+async function viewBtnHandler(btn) {
     popUp.style.display = "flex";
     popUpShadow.style.display = "block"
     let requestID = btn.parentElement.parentElement.firstElementChild.textContent
+    let customerID = btn.parentElement.parentElement.firstElementChild.nextElementSibling.textContent
     let requestStatus = btn.parentElement.previousElementSibling
-    let guestName = btn.parentElement.parentElement.firstElementChild.nextElementSibling.textContent
-    let serviceType = btn.parentElement.parentElement.firstElementChild.nextElementSibling.nextElementSibling
+    let guestName = btn.parentElement.parentElement.firstElementChild.nextElementSibling.nextElementSibling.textContent
+    let serviceType = btn.parentElement.parentElement.firstElementChild.nextElementSibling.nextElementSibling.nextElementSibling
     let requestDate = btn.parentElement.previousElementSibling.previousElementSibling.textContent
+
+    // getting customer info
+    let response = await fetch(`${apiURL}?category=customer&id=${customerID}`)
+    let data = await response.json()
+    let customerEmail = data.email 
+    let customerPhone = data.phone_number
+
 
     document.getElementById('req-id').textContent = requestID
 
@@ -169,6 +153,12 @@ function viewBtnHandler(btn) {
     let reqInfoServiceType = document.getElementById('guest-service').lastElementChild
     reqInfoServiceType.className = serviceType.className
     reqInfoServiceType.textContent = serviceType.textContent
+
+    let cusInfoPhone = document.getElementById('guest-phone').lastElementChild
+    cusInfoPhone.textContent = customerPhone
+    
+    let cusInfoEmail = document.getElementById('guest-email').lastElementChild
+    cusInfoEmail.textContent = customerEmail
 
     document.getElementById('guest-name').lastElementChild.textContent = guestName
     document.getElementById('req-date-time').lastElementChild.textContent = requestDate

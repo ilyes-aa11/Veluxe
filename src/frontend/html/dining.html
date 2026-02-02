@@ -62,12 +62,30 @@
                 <div class="form-section">
                     <h3>Personal Information</h3>
                     
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>
+                                <i class="fas fa-user"></i>
+                                First Name <span class="required">*</span>
+                            </label>
+                            <input type="text" id="firstName" placeholder="Enter your first name">
+                        </div>
+
+                        <div class="form-group">
+                            <label>
+                                <i class="fas fa-user"></i>
+                                Last Name <span class="required">*</span>
+                            </label>
+                            <input type="text" id="lastName" placeholder="Enter your last name">
+                        </div>
+                    </div>
+
                     <div class="form-group">
                         <label>
-                            <i class="fas fa-user"></i>
-                            Full Name <span class="required">*</span>
+                            <i class="fas fa-id-card"></i>
+                            Social Security Number <span class="required">*</span>
                         </label>
-                        <input type="text" id="fullName" placeholder="Enter your full name">
+                        <input type="text" id="ssn" placeholder="XXX-XX-XXXX">
                     </div>
 
                     <div class="form-row">
@@ -108,26 +126,17 @@
                             <option value="6">6 Guests</option>
                             <option value="7">7 Guests</option>
                             <option value="8">8 Guests</option>
-                            <option value="9+">9+ Guests (Large Party)</option>
+                            <option value="9">9 Guests</option>
+                            <option value="10">10 Guests</option>
                         </select>
                     </div>
 
-                    <div class="form-row">
-                        <div class="form-group">
-                            <label>
-                                <i class="fas fa-calendar"></i>
-                                Preferred Date <span class="required">*</span>
-                            </label>
-                            <input type="date" id="date">
-                        </div>
-
-                        <div class="form-group">
-                            <label>
-                                <i class="fas fa-clock"></i>
-                                Preferred Time <span class="required">*</span>
-                            </label>
-                            <input type="time" id="time">
-                        </div>
+                    <div class="form-group">
+                        <label>
+                            <i class="fas fa-calendar"></i>
+                            Preferred Date <span class="required">*</span>
+                        </label>
+                        <input type="date" id="date">
                     </div>
 
                     <div class="form-group">
@@ -140,7 +149,7 @@
                 </div>
 
                 <!-- Submit Button -->
-                <button type="button" class="submit-btn" onclick="submitBooking()">Submit Reservation Request</button>
+                <button type="button" class="submit-btn" id="submit-btn">Submit Reservation Request</button>
                 
                 <p class="form-note">
                     Your reservation request will be reviewed by our team. We'll contact you within 24 hours to confirm.
@@ -148,229 +157,7 @@
             </form>
         </div>
     </div>
-
-    <script>
-        function submitBooking() {
-            // Get form elements
-            const fullName = document.querySelector('#fullName');
-            const email = document.querySelector('#email');
-            const phone = document.querySelector('#phone');
-            const numGuests = document.querySelector('#numGuests');
-            const date = document.querySelector('#date');
-            const time = document.querySelector('#time');
-            const notes = document.querySelector('#notes');
-            
-            // Clear previous error states
-            clearErrors();
-            
-            let isValid = true;
-            let errorMessages = [];
-            
-            // Validate Full Name
-            if (!fullName.value.trim()) {
-                showError(fullName, 'Full name is required');
-                errorMessages.push('Full name is required');
-                isValid = false;
-            } else if (fullName.value.trim().length < 2) {
-                showError(fullName, 'Name must be at least 2 characters');
-                errorMessages.push('Name must be at least 2 characters');
-                isValid = false;
-            }
-            
-            // Validate Email
-            if (!email.value.trim()) {
-                showError(email, 'Email is required');
-                errorMessages.push('Email is required');
-                isValid = false;
-            } else if (!isValidEmail(email.value)) {
-                showError(email, 'Please enter a valid email address');
-                errorMessages.push('Please enter a valid email address');
-                isValid = false;
-            }
-            
-            // Validate Phone
-            if (!phone.value.trim()) {
-                showError(phone, 'Phone number is required');
-                errorMessages.push('Phone number is required');
-                isValid = false;
-            } else if (!isValidPhone(phone.value)) {
-                showError(phone, 'Please enter a valid phone number');
-                errorMessages.push('Please enter a valid phone number');
-                isValid = false;
-            }
-            
-            // Validate Number of Guests
-            if (!numGuests.value) {
-                showError(numGuests, 'Please select number of guests');
-                errorMessages.push('Number of guests is required');
-                isValid = false;
-            }
-            
-            // Validate Date
-            if (!date.value) {
-                showError(date, 'Preferred date is required');
-                errorMessages.push('Preferred date is required');
-                isValid = false;
-            } else if (!isFutureDate(date.value)) {
-                showError(date, 'Date must be today or in the future');
-                errorMessages.push('Date must be today or in the future');
-                isValid = false;
-            }
-            
-            // Validate Time
-            if (!time.value) {
-                showError(time, 'Preferred time is required');
-                errorMessages.push('Preferred time is required');
-                isValid = false;
-            }
-            
-            // If all validations pass
-            if (isValid) {
-                const bookingData = {
-                    fullName: fullName.value.trim(),
-                    email: email.value.trim(),
-                    phone: phone.value.trim(),
-                    numGuests: numGuests.value,
-                    date: date.value,
-                    time: time.value,
-                    notes: notes.value.trim()
-                };
-                
-                // Show success message
-                showSuccessMessage();
-                
-                // Log booking data (replace with actual submission logic)
-                console.log('Dining reservation submitted:', bookingData);
-                
-                // Reset form after successful submission
-                setTimeout(() => {
-                    resetForm();
-                }, 2000);
-            } else {
-                // Show error summary
-                showErrorSummary(errorMessages);
-            }
-            
-            return isValid;
-        }
-
-        // Helper function to validate email format
-        function isValidEmail(email) {
-            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-            return emailRegex.test(email);
-        }
-
-        // Helper function to validate phone format
-        function isValidPhone(phone) {
-            const digitsOnly = phone.replace(/\D/g, '');
-            return digitsOnly.length >= 10 && digitsOnly.length <= 15;
-        }
-
-        // Helper function to check if date is today or future
-        function isFutureDate(dateString) {
-            const selectedDate = new Date(dateString);
-            const today = new Date();
-            today.setHours(0, 0, 0, 0);
-            return selectedDate >= today;
-        }
-
-        // Show error styling and message
-        function showError(element, message) {
-            element.style.borderColor = '#ef4444';
-            element.style.backgroundColor = '#fef2f2';
-            
-            const errorDiv = document.createElement('div');
-            errorDiv.className = 'error-message';
-            errorDiv.textContent = message;
-            element.parentNode.appendChild(errorDiv);
-        }
-
-        // Clear all error states
-        function clearErrors() {
-            const inputs = document.querySelectorAll('input, textarea, select');
-            inputs.forEach(input => {
-                input.style.borderColor = '';
-                input.style.backgroundColor = '';
-            });
-            
-            const errorMessages = document.querySelectorAll('.error-message');
-            errorMessages.forEach(msg => msg.remove());
-            
-            const errorSummary = document.querySelector('.error-summary');
-            if (errorSummary) errorSummary.remove();
-            
-            const successMessage = document.querySelector('.success-message');
-            if (successMessage) successMessage.remove();
-        }
-
-        // Show error summary at the top
-        function showErrorSummary(messages) {
-            const formCard = document.querySelector('.booking-form');
-            const existingSummary = document.querySelector('.error-summary');
-            
-            if (existingSummary) existingSummary.remove();
-            
-            const summaryDiv = document.createElement('div');
-            summaryDiv.className = 'error-summary';
-            summaryDiv.style.backgroundColor = '#fef2f2';
-            summaryDiv.style.border = '1px solid #ef4444';
-            summaryDiv.style.borderRadius = '8px';
-            summaryDiv.style.padding = '1rem';
-            summaryDiv.style.marginBottom = '1.5rem';
-            summaryDiv.style.color = '#991b1b';
-            
-            summaryDiv.innerHTML = `
-                <strong style="display: block; margin-bottom: 0.5rem;">Please fix the following errors:</strong>
-                <ul style="margin: 0; padding-left: 1.5rem;">
-                    ${messages.map(msg => `<li>${msg}</li>`).join('')}
-                </ul>
-            `;
-            
-            formCard.insertBefore(summaryDiv, formCard.firstChild);
-            formCard.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        }
-
-        // Show success message
-        function showSuccessMessage() {
-            const formCard = document.querySelector('.booking-form');
-            const successDiv = document.createElement('div');
-            successDiv.className = 'success-message';
-            successDiv.style.backgroundColor = '#f0fdf4';
-            successDiv.style.border = '1px solid #22c55e';
-            successDiv.style.borderRadius = '8px';
-            successDiv.style.padding = '1rem';
-            successDiv.style.marginBottom = '1.5rem';
-            successDiv.style.color = '#166534';
-            successDiv.style.textAlign = 'center';
-            successDiv.innerHTML = `
-                <strong>✓ Dining Reservation Submitted Successfully!</strong>
-                <p style="margin: 0.5rem 0 0 0;">We'll contact you within 24 hours to confirm.</p>
-            `;
-            
-            formCard.insertBefore(successDiv, formCard.firstChild);
-            formCard.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        }
-
-        // Reset form
-        function resetForm() {
-            document.querySelector('#fullName').value = '';
-            document.querySelector('#email').value = '';
-            document.querySelector('#phone').value = '';
-            document.querySelector('#numGuests').value = '';
-            document.querySelector('#date').value = '';
-            document.querySelector('#time').value = '';
-            document.querySelector('#notes').value = '';
-            
-            const successMessage = document.querySelector('.success-message');
-            if (successMessage) successMessage.remove();
-        }
-
-        // Set minimum date to today when page loads
-        document.addEventListener('DOMContentLoaded', function() {
-            const dateInput = document.querySelector('#date');
-            const today = new Date().toISOString().split('T')[0];
-            dateInput.min = today;
-        });
-    </script>
+    <script src="../js/customer/utils.js"></script>
+    <script src="../js/customer/diningForm.js"></script>
 </body>
 </html>

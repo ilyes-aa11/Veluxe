@@ -236,8 +236,8 @@
 </body>
 <script type="module" src="../js/admin/adminButtons.js"></script>
 <script type="module">
-    import { loadTypeRequests } from "../js/admin/loadRequest.js";
-    loadTypeRequests("room")
+    import { syncRequests } from "../js/admin/loadRequest.js";
+    syncRequests("room",60*1000)
 </script>
 <script src="../js/admin/loadRooms.js"></script>
 </html>

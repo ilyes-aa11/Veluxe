@@ -167,59 +167,13 @@
 
     <div id="body-shadow"></div>
     <div id="pop-up">
-        <div style="margin-bottom: 5vh;margin-top: 3vh;">
-            <h3 style="font-size: 1.1rem;">Request Details</h3>
-            <p style="color: gray;">Detailed information about this service request</p>
-        </div>
-        <div id="req-info">
-            <div>
-                <p style="color: gray;">Request ID</p>
-                <p id="req-id">NULL</p>
-            </div>
-            <p>NULL</p>
-        </div>
-        <div style="margin-bottom: 2vh;">Guest Information</div>
-        <div class="pop-up-grid" id="guest-info">
-            <div class="info-cell" id="guest-name">
-                <p class="info-title">Guest Name</p>
-                <p class="info-info">NULL</p>
-            </div>
-            <div class="info-cell" id="guest-phone">
-                <p class="info-title">Phone</p>
-                <p class="info-info">NULL</p>
-            </div>
-            <div class="info-cell" id="guest-email">
-                <p class="info-title">Email</p>
-                <p class="info-info">NULL</p>
-            </div>
-            <div class="info-cell" id="guest-service">
-                <p class="info-title">Service Type</p>
-                <p>NULL</p>
-            </div>
-        </div>
-        <div style="margin-bottom: 2vh;">Request Details</div>
-        <div class="pop-up-grid" id="req-details">
-            <div class="info-cell" id="req-date-time">
-                <p class="info-title">Requested Date & Time</p>
-                <p class="info-info">NULL</p>
-            </div>
-            <div class="info-cell" id="created-at">
-                <p class="info-title">Created At</p>
-                <p class="info-info">NULL</p>
-            </div>
-        </div>
-        <div id="special-notes">
-            <p>Special Notes</p>
-        </div>
-        <div style="display: flex;justify-content: flex-end;gap: 5px;">
-            <button class="pop-up-btn" id="pop-up-close">Close</button>
-        </div>
+        
     </div>
 </body>
 <script type="module" src="../js/admin/adminButtons.js"></script>
-<script type="module">
-    import { loadAllRequests } from '../js/admin/loadRequest.js'
-    loadAllRequests()
-</script>
+    <script type="module">
+        import { syncRequests } from '../js/admin/loadRequest.js'
+        syncRequests(["dining","room","gym","spa","conference","transport","tourism"],60*1000)
+    </script>
 
 </html>

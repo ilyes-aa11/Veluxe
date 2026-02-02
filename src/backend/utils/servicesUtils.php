@@ -66,16 +66,16 @@ function findAvailableConferenceRoom(mysqli $conn,string $date) {
 
 function findAvailableTable(mysqli $conn,string $date,string $partySize) {
     try {
-        $sql = "SELECT dt.table_id, dt.table_capacity
+        $sql = "SELECT dt.table_id, dt.capacity
         FROM dining_table AS dt
-        WHERE dt.table_capacity >= ?
+        WHERE dt.capacity >= ?
         AND NOT EXISTS (
             SELECT 1
             FROM dining_app AS da
             WHERE da.table_id = dt.table_id
             AND da.reservation_date = ?
         )
-        ORDER BY dt.table_capacity ASC
+        ORDER BY dt.capacity ASC
         LIMIT 1";
 
         $res = $conn->execute_query($sql,[$partySize,$date]);

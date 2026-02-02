@@ -1,9 +1,10 @@
 <?php
 
-function getCustomerID(mysqli $conn,string $ssn) : string|null {
+function getCustomerID(mysqli $conn,$body) : string|null {
     try {
-        $sql = "SELECT * FROM customers WHERE ssn = ?";
-        $res = $conn->execute_query($sql,[$ssn]);
+        $sql = "SELECT * FROM customers 
+        WHERE ssn = ? AND first_name = ? AND last_name = ? AND email = ? AND phone_number = ?";
+        $res = $conn->execute_query($sql,[$body["ssn"],strtolower($body["firstName"]),strtolower($body["lastName"]),$body["email"],$body["phone"]]);
         $row = $res->fetch_assoc();
         if($row == null) return null;
         return $row["cus_id"];
@@ -50,7 +51,7 @@ function getAllCustomers(mysqli $conn) {
 function createCustomer(mysqli $conn,string $ssn,string $firstName,string $lastName,string $email,string $phone) : string {
     try {
         $sql = "INSERT INTO customers (ssn,first_name,last_name,email,phone_number) VALUES (?,?,?,?,?)";
-        $conn->execute_query($sql,[$ssn,$firstName,$lastName,$email,$phone]);
+        $conn->execute_query($sql,[$ssn,strtolower($firstName),strtolower($lastName),$email,$phone]);
 
         $sql = "SELECT cus_id FROM customers WHERE ssn = ?";
         $res = $conn->execute_query($sql,[$ssn]);

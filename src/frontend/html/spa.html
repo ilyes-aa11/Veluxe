@@ -67,15 +67,38 @@
 
             <div class="section-title">Personal Information</div>
 
+            <div class="form-row">
+                <div class="form-group">
+                    <label>
+                        <svg viewBox="0 0 24 24">
+                            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                            <circle cx="12" cy="7" r="4"></circle>
+                        </svg>
+                        First Name <span class="required">*</span>
+                    </label>
+                    <input id="firstName" type="text" placeholder="Enter your first name" required>
+                </div>
+                <div class="form-group">
+                    <label>
+                        <svg viewBox="0 0 24 24">
+                            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                            <circle cx="12" cy="7" r="4"></circle>
+                        </svg>
+                        Last Name <span class="required">*</span>
+                    </label>
+                    <input id="lastName" type="text" placeholder="Enter your last name" required>
+                </div>
+            </div>
+
             <div class="form-group">
                 <label>
                     <svg viewBox="0 0 24 24">
-                        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
-                        <circle cx="12" cy="7" r="4"></circle>
+                        <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                        <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
                     </svg>
-                    Full Name <span class="required">*</span>
+                    Social Security Number <span class="required">*</span>
                 </label>
-                <input type="text" placeholder="Enter your full name" required>
+                <input id="ssn" type="text" placeholder="XXX-XX-XXXX" required>
             </div>
 
             <div class="form-row">
@@ -87,7 +110,7 @@
                         </svg>
                         Email <span class="required">*</span>
                     </label>
-                    <input type="email" placeholder="your@email.com" required>
+                    <input id="email" type="email" placeholder="your@email.com" required>
                 </div>
                 <div class="form-group">
                     <label>
@@ -96,35 +119,23 @@
                         </svg>
                         Phone Number <span class="required">*</span>
                     </label>
-                    <input type="tel" placeholder="+1 (555) 123-4567" required>
+                    <input id="phone" type="tel" placeholder="+1 (555) 123-4567" required>
                 </div>
             </div>
 
             <div class="section-title">Booking Details</div>
 
-            <div class="form-row">
-                <div class="form-group">
-                    <label>
-                        <svg viewBox="0 0 24 24">
-                            <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
-                            <line x1="16" y1="2" x2="16" y2="6"></line>
-                            <line x1="8" y1="2" x2="8" y2="6"></line>
-                            <line x1="3" y1="10" x2="21" y2="10"></line>
-                        </svg>
-                        Preferred Date <span class="required">*</span>
-                    </label>
-                    <input type="date" required>
-                </div>
-                <div class="form-group">
-                    <label>
-                        <svg viewBox="0 0 24 24">
-                            <circle cx="12" cy="12" r="10"></circle>
-                            <polyline points="12 6 12 12 16 14"></polyline>
-                        </svg>
-                        Preferred Time <span class="required">*</span>
-                    </label>
-                    <input type="time" required>
-                </div>
+            <div class="form-group">
+                <label>
+                    <svg viewBox="0 0 24 24">
+                        <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                        <line x1="16" y1="2" x2="16" y2="6"></line>
+                        <line x1="8" y1="2" x2="8" y2="6"></line>
+                        <line x1="3" y1="10" x2="21" y2="10"></line>
+                    </svg>
+                    Preferred Date <span class="required">*</span>
+                </label>
+                <input id="date" type="date" required>
             </div>
 
             <div class="form-group">
@@ -134,256 +145,17 @@
                     </svg>
                     Special Requests or Notes
                 </label>
-                <textarea placeholder="Any special requirements or preferences..."></textarea>
+                <textarea id="notes" placeholder="Any special requirements or preferences..."></textarea>
             </div>
 
-            <button class="submit-btn" onclick="submitBooking()">Submit Booking Request</button>
+            <button class="submit-btn" id="submit-btn">Submit Booking Request</button>
 
             <p class="form-note">
                 Your booking request will be reviewed by our team. We'll contact you within 24 hours to confirm.
             </p>
         </div>
     </div>
-
-    <script>
-        function submitBooking() {
-            alert('Thank you for your spa booking request! We will contact you within 24 hours to confirm.');
-        }
-
-        // Set minimum date to today
-        const dateInput = document.querySelector('input[type="date"]');
-        const today = new Date().toISOString().split('T')[0];
-        dateInput.min = today;
-        function submitBooking() {
-    // Get form elements
-    const fullName = document.querySelector('input[type="text"]');
-    const email = document.querySelector('input[type="email"]');
-    const phone = document.querySelector('input[type="tel"]');
-    const date = document.querySelector('input[type="date"]');
-    const time = document.querySelector('input[type="time"]');
-    const notes = document.querySelector('textarea');
-    
-    // Clear previous error states
-    clearErrors();
-    
-    let isValid = true;
-    let errorMessages = [];
-    
-    // Validate Full Name
-    if (!fullName.value.trim()) {
-        showError(fullName, 'Full name is required');
-        errorMessages.push('Full name is required');
-        isValid = false;
-    } else if (fullName.value.trim().length < 2) {
-        showError(fullName, 'Name must be at least 2 characters');
-        errorMessages.push('Name must be at least 2 characters');
-        isValid = false;
-    }
-    
-    // Validate Email
-    if (!email.value.trim()) {
-        showError(email, 'Email is required');
-        errorMessages.push('Email is required');
-        isValid = false;
-    } else if (!isValidEmail(email.value)) {
-        showError(email, 'Please enter a valid email address');
-        errorMessages.push('Please enter a valid email address');
-        isValid = false;
-    }
-    
-    // Validate Phone
-    if (!phone.value.trim()) {
-        showError(phone, 'Phone number is required');
-        errorMessages.push('Phone number is required');
-        isValid = false;
-    } else if (!isValidPhone(phone.value)) {
-        showError(phone, 'Please enter a valid phone number');
-        errorMessages.push('Please enter a valid phone number');
-        isValid = false;
-    }
-    
-    // Validate Date
-    if (!date.value) {
-        showError(date, 'Preferred date is required');
-        errorMessages.push('Preferred date is required');
-        isValid = false;
-    } else if (!isFutureDate(date.value)) {
-        showError(date, 'Date must be today or in the future');
-        errorMessages.push('Date must be today or in the future');
-        isValid = false;
-    }
-    
-    // Validate Time
-    if (!time.value) {
-        showError(time, 'Preferred time is required');
-        errorMessages.push('Preferred time is required');
-        isValid = false;
-    }
-    
-    // If all validations pass
-    if (isValid) {
-        const bookingData = {
-            fullName: fullName.value.trim(),
-            email: email.value.trim(),
-            phone: phone.value.trim(),
-            date: date.value,
-            time: time.value,
-            notes: notes.value.trim()
-        };
-        
-        // Show success message
-        showSuccessMessage();
-        
-        // Log booking data (replace with actual submission logic)
-        console.log('Booking submitted:', bookingData);
-        
-        // Reset form after successful submission
-        setTimeout(() => {
-            resetForm();
-        }, 2000);
-    } else {
-        // Show error summary
-        showErrorSummary(errorMessages);
-    }
-    
-    return isValid;
-}
-
-// Helper function to validate email format
-function isValidEmail(email) {
-    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    return emailRegex.test(email);
-}
-
-// Helper function to validate phone format
-function isValidPhone(phone) {
-    // Remove all non-digit characters for validation
-    const digitsOnly = phone.replace(/\D/g, '');
-    // Check if it has 10-15 digits
-    return digitsOnly.length >= 10 && digitsOnly.length <= 15;
-}
-
-// Helper function to check if date is today or future
-function isFutureDate(dateString) {
-    const selectedDate = new Date(dateString);
-    const today = new Date();
-    today.setHours(0, 0, 0, 0);
-    return selectedDate >= today;
-}
-
-// Show error styling and message
-function showError(element, message) {
-    element.style.borderColor = '#ef4444';
-    element.style.backgroundColor = '#fef2f2';
-    
-    // Create error message element if it doesn't exist
-    if (!element.nextElementSibling || !element.nextElementSibling.classList.contains('error-message')) {
-        const errorDiv = document.createElement('div');
-        errorDiv.className = 'error-message';
-        errorDiv.style.color = '#ef4444';
-        errorDiv.style.fontSize = '0.875rem';
-        errorDiv.style.marginTop = '0.25rem';
-        errorDiv.textContent = message;
-        element.parentNode.insertBefore(errorDiv, element.nextSibling);
-    }
-}
-
-// Clear all error states
-function clearErrors() {
-    const inputs = document.querySelectorAll('input, textarea');
-    inputs.forEach(input => {
-        input.style.borderColor = '';
-        input.style.backgroundColor = '';
-    });
-    
-    const errorMessages = document.querySelectorAll('.error-message');
-    errorMessages.forEach(msg => msg.remove());
-    
-    const errorSummary = document.querySelector('.error-summary');
-    if (errorSummary) errorSummary.remove();
-    
-    const successMessage = document.querySelector('.success-message');
-    if (successMessage) successMessage.remove();
-}
-
-// Show error summary at the top
-function showErrorSummary(messages) {
-    const formCard = document.querySelector('.form-card');
-    const existingSummary = document.querySelector('.error-summary');
-    
-    if (existingSummary) existingSummary.remove();
-    
-    const summaryDiv = document.createElement('div');
-    summaryDiv.className = 'error-summary';
-    summaryDiv.style.backgroundColor = '#fef2f2';
-    summaryDiv.style.border = '1px solid #ef4444';
-    summaryDiv.style.borderRadius = '8px';
-    summaryDiv.style.padding = '1rem';
-    summaryDiv.style.marginBottom = '1.5rem';
-    summaryDiv.style.color = '#991b1b';
-    
-    summaryDiv.innerHTML = `
-        <strong style="display: block; margin-bottom: 0.5rem;">Please fix the following errors:</strong>
-        <ul style="margin: 0; padding-left: 1.5rem;">
-            ${messages.map(msg => `<li>${msg}</li>`).join('')}
-        </ul>
-    `;
-    
-    formCard.insertBefore(summaryDiv, formCard.firstChild);
-    
-    // Scroll to top of form
-    formCard.scrollIntoView({ behavior: 'smooth', block: 'start' });
-}
-
-// Show success message
-function showSuccessMessage() {
-    const formCard = document.querySelector('.form-card');
-    const successDiv = document.createElement('div');
-    successDiv.className = 'success-message';
-    successDiv.style.backgroundColor = '#f0fdf4';
-    successDiv.style.border = '1px solid #22c55e';
-    successDiv.style.borderRadius = '8px';
-    successDiv.style.padding = '1rem';
-    successDiv.style.marginBottom = '1.5rem';
-    successDiv.style.color = '#166534';
-    successDiv.style.textAlign = 'center';
-    successDiv.innerHTML = `
-        <strong>✓ Booking Request Submitted Successfully!</strong>
-        <p style="margin: 0.5rem 0 0 0;">We'll contact you within 24 hours to confirm.</p>
-    `;
-    
-    formCard.insertBefore(successDiv, formCard.firstChild);
-    formCard.scrollIntoView({ behavior: 'smooth', block: 'start' });
-}
-
-// Reset form
-function resetForm() {
-    document.querySelector('input[type="text"]').value = '';
-    document.querySelector('input[type="email"]').value = '';
-    document.querySelector('input[type="tel"]').value = '';
-    document.querySelector('input[type="date"]').value = '';
-    document.querySelector('input[type="time"]').value = '';
-    document.querySelector('textarea').value = '';
-    
-    const successMessage = document.querySelector('.success-message');
-    if (successMessage) successMessage.remove();
-}
-
-// Optional: Add real-time validation on blur
-document.addEventListener('DOMContentLoaded', function() {
-    const inputs = document.querySelectorAll('input[required], textarea');
-    
-    inputs.forEach(input => {
-        input.addEventListener('blur', function() {
-            // Clear previous error for this field
-            if (this.nextElementSibling && this.nextElementSibling.classList.contains('error-message')) {
-                this.nextElementSibling.remove();
-                this.style.borderColor = '';
-                this.style.backgroundColor = '';
-            }
-        });
-    });
-});
-    </script>
+    <script src="../js/customer/utils.js"></script>
+    <script src="../js/customer/spaForm.js"></script>
 </body>
 </html>

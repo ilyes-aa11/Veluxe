@@ -4,220 +4,189 @@ const table = document.getElementsByClassName("table")[0];
 const totalCountEl = document.getElementById("total-req");
 const pendingCountEl = document.getElementById("pending-req");
 const approvedCountEl = document.getElementById("approved-req");
-const rejectedCountEl = document.getElementById("rejected-req");
 const apiURL = "http://localhost:3000/backend/api.php"
 
-async function fetchRequests(type,status) {
+const tableDefaultHTML = 
+`
+<div class="table-row">
+    <p>Guest Name</p>
+    <p>Service Type</p>
+    <p>Requested/Approved At</p>
+    <p>Status</p>
+    <p>Actions</p>
+</div>
+`
+
+table.innerHTML = tableDefaultHTML
+
+async function fetchRequests(type,status,date = null) {
     try {
-        let response = await fetch(`${apiURL}?category=${type}&status=${status}`)
+        let queryString
+        if(date) {
+            queryString = `category=${type}&status=${status}&datetime=${date}`
+        }
+        else {
+            queryString = `category=${type}&status=${status}`
+        }
+        let response = await fetch(`${apiURL}?${queryString}`)
         if(response.ok) {
             let data = await response.json()
             return data;
         }
     }
     catch(err) {
-        console.log(err)
+        console.error(err)
     }
 }
 
-export function loadTypeRequests(requestCategory) {
-    fetchRequests(requestCategory, 'pending')
-    .then(totalRequests => {
-        for (let req of totalRequests) {
-            let row = document.createElement("div")
-            row.className = "table-row"
-            let reqID = document.createElement("p")
-            let cusID = document.createElement("p")
-            let cusName = document.createElement("p")
-            let serviceType = document.createElement("p")
-            let reqDate = document.createElement("p")
-            let status = document.createElement("p")
-            let actionHolder = document.createElement("div")
-            let viewBtn = document.createElement("button")
+export async function loadTypePendingRequests(requestCategory,date = null) {
+    try {
+        let totalRequests = await fetchRequests(requestCategory, 'pending', date)
+        for (let row of totalRequests) {
+            const rowHTML = `
+            <div class="table-row">
+                <p style="display: none;">${row.req_id}</p>
+                <p style="display: none;">${row.cus_id}</p>
+                <p>${row.last_name.charAt(0).toUpperCase() + row.last_name.slice(1)} ${row.first_name.charAt(0).toUpperCase() + row.first_name.slice(1)}</p>
+                <p class="service-type-${requestCategory}">${requestCategory.charAt(0).toUpperCase() + requestCategory.slice(1)}</p>
+                <p>${row.creation_date}</p>
+                <p class="status-pending">Pending</p>
+                <div class="table-column-action">
+                    <button class="action-btn action-view">👁 View</button>
+                    <button class="action-btn action-approve">Approve</button>
+                    <button class="action-btn action-reject">Reject</button>
+                </div>
+                <p style="display: none">${row.notes}</p>
+                <p style="display: none">${row.preferred_date ?? "null"}</p>
+                <p style="display: none">${row.start_date ?? "null"}</p>
+                <p style="display: none">${row.end_date ?? "null"}</p>
+            </div>
+            `;
+            table.insertAdjacentHTML('beforeend', rowHTML);
 
-            reqID.textContent = req.req_id
-            reqID.style.display = 'none'
-            cusID.textContent = req.cus_id;
-            cusID.style.display = "none"
-            cusName.textContent = req.last_name + ' ' + req.first_name
-            serviceType.className = `service-type-${requestCategory}`
-            serviceType.textContent = requestCategory.charAt(0).toUpperCase() + requestCategory.slice(1)
-            reqDate.textContent = req.creation_date
-            viewBtn.textContent = `👁 View`
-            viewBtn.classList.add("action-btn", "action-view")
-            actionHolder.classList.add("table-column-action")
+            const newRow = table.lastElementChild;
 
-            status.className = `status-pending`
-            status.textContent = "Pending"
-            let approveBtn = document.createElement('button')
-            let rejectBtn = document.createElement('button')
-            approveBtn.classList.add('action-btn', 'action-approve')
-            approveBtn.textContent = 'Approve'
-            rejectBtn.classList.add('action-btn', 'action-reject')
-            rejectBtn.textContent = 'Reject'
-            actionHolder.append(viewBtn, approveBtn, rejectBtn)
-            if (pendingCountEl) pendingCountEl.textContent = Number(pendingCountEl.textContent || 0) + 1
-            totalCountEl.textContent = Number(totalCountEl.textContent) + 1
-            row.append(reqID, cusID, cusName, serviceType, reqDate, status, actionHolder)
-            table.appendChild(row)
-        }
-    })
-    .then(() => {
-        document.querySelectorAll('.action-approve').forEach(btn => {
-            btn.addEventListener('click',() => {adminBtnUtils.actionBtnHandler(btn)})
-        })
-        document.querySelectorAll('.action-reject').forEach(btn => {
-            btn.addEventListener('click',() => {adminBtnUtils.actionBtnHandler(btn)})
-        })
-        document.querySelectorAll('.action-view').forEach(btn => {
-            btn.addEventListener('click',() => {adminBtnUtils.viewBtnHandler(btn)})
-        })
-    })
-    
-    // Load approved requests from api
-    fetchRequests(requestCategory,'approved')
-    .then(totalRequests => {
-        for (let req of totalRequests) {
-            let row = document.createElement("div")
-            row.className = "table-row"
-            let reqID = document.createElement("p")
-            let cusID = document.createElement("p")
-            let cusName = document.createElement("p")
-            let serviceType = document.createElement("p")
-            let reqDate = document.createElement("p")
-            let status = document.createElement("p")
-            let actionHolder = document.createElement("div")
-            let viewBtn = document.createElement("button")
-
-            reqID.textContent = req.req_id
-            reqID.style.display = 'none'
-            cusID.textContent = req.cus_id;
-            cusID.style.display = 'none'
-            cusName.textContent = req.last_name + ' ' + req.first_name
-            serviceType.className = `service-type-${requestCategory}`
-            serviceType.textContent = requestCategory.charAt(0).toUpperCase() + requestCategory.slice(1)
-            reqDate.textContent = req.creation_date
-            viewBtn.textContent = `👁 View`
-            viewBtn.classList.add("action-btn", "action-view")
-            actionHolder.classList.add("table-column-action")
-
-            status.className = 'status-approved'
-            status.textContent = 'Approved'
+            const approveBtn = newRow.querySelector('.action-approve');
+            const rejectBtn = newRow.querySelector('.action-reject');
+            const viewBtn = newRow.querySelector('.action-view');
             
-            actionHolder.append(viewBtn)
-            if (approvedCountEl) approvedCountEl.textContent = Number(approvedCountEl.textContent || 0) + 1
+            if(approveBtn) {
+                approveBtn.addEventListener('click', () => {
+                    adminBtnUtils.actionBtnHandler(approveBtn)
+                });
+            }
+            if(rejectBtn) {
+                rejectBtn.addEventListener('click', () => {
+                    adminBtnUtils.actionBtnHandler(rejectBtn)
+                });
+            }
+            if(viewBtn) {
+                viewBtn.addEventListener('click', () => {
+                    adminBtnUtils.viewBtnHandler(viewBtn)
+                });
+            }
+
             totalCountEl.textContent = Number(totalCountEl.textContent) + 1
-            row.append(reqID, cusID, cusName, serviceType, reqDate, status, actionHolder)
-            table.appendChild(row)
+            pendingCountEl.textContent = Number(pendingCountEl.textContent) + 1
         }
-    })
-    .then(() => {
-        document.querySelectorAll('.action-view').forEach(btn => {
-            btn.addEventListener('click', () => {adminBtnUtils.viewBtnHandler(btn)})
-        })
-        document.querySelectorAll('.action-remove').forEach(btn => {
-            btn.addEventListener('click', () => {adminBtnUtils.removeBtnHandler(btn)})
-        })
-    })
+        
+        if(totalRequests.length > 0) {
+            return totalRequests[0].creation_date
+        }
+        return null
+    }
+    catch(err) {
+        console.error(err)
+        alert("ERROR: Something went wrong while fetching pending requests")
+    }
 }
 
-export function loadAllRequests() {
-    fetchRequests("all", 'pending')
-    .then(totalRequests => {
-        for (let req of totalRequests) {
-            let row = document.createElement("div")
-            row.className = "table-row"
-            let reqID = document.createElement("p")
-            let cusID = document.createElement("p")
-            let cusName = document.createElement("p")
-            let serviceType = document.createElement("p")
-            let reqDate = document.createElement("p")
-            let status = document.createElement("p")
-            let actionHolder = document.createElement("div")
-            let viewBtn = document.createElement("button")
+export async function loadTypeApprovedRequests(requestCategory) {
+    try {
+        let totalRequests = await fetchRequests(requestCategory,'approved')
+        for (let row of totalRequests) {
+            const rowHTML = `
+            <div class="table-row">
+                <p style="display: none;">${row.req_id}</p>
+                <p style="display: none;">${row.cus_id}</p>
+                <p>${row.last_name.charAt(0).toUpperCase() + row.last_name.slice(1)} ${row.first_name.charAt(0).toUpperCase() + row.first_name.slice(1)}</p>
+                <p class="service-type-${requestCategory}">${requestCategory.charAt(0).toUpperCase() + requestCategory.slice(1)}</p>
+                <p>${row.approved_date}</p>
+                <p class="status-approved">Approved</p>
+                <div class="table-column-action">
+                    <button class="action-btn action-view">👁 View</button>
+                </div>
+                <p style="display: none">${row.reservation_date ?? "null"}</p>
+                <p style="display: none">${row.start_date ?? "null"}</p>
+                <p style="display: none">${row.end_date ?? "null"}</p>
+            </div>
+            `;
 
-            reqID.textContent = req.req_id
-            reqID.style.display = 'none'
-            cusID.textContent = req.cus_id;
-            cusID.style.display = 'none'
-            cusName.textContent = req.last_name + ' ' + req.first_name
-            serviceType.className = `service-type-${req.req_category}`
-            serviceType.textContent = req.req_category.charAt(0).toUpperCase() + req.req_category.slice(1)
-            reqDate.textContent = req.creation_date
-            viewBtn.textContent = `👁 View`
-            viewBtn.classList.add("action-btn", "action-view")
-            actionHolder.classList.add("table-column-action")
+            table.insertAdjacentHTML('beforeend', rowHTML);
+            
+            const newRow = table.lastElementChild;
+            const viewBtn = newRow.querySelector('.action-view');
 
-            status.className = `status-pending`
-            status.textContent = "Pending"
-            let approveBtn = document.createElement('button')
-            let rejectBtn = document.createElement('button')
-            approveBtn.classList.add('action-btn', 'action-approve')
-            approveBtn.textContent = 'Approve'
-            rejectBtn.classList.add('action-btn', 'action-reject')
-            rejectBtn.textContent = 'Reject'
-            actionHolder.append(viewBtn, approveBtn, rejectBtn)
-            if (pendingCountEl) pendingCountEl.textContent = Number(pendingCountEl.textContent || 0) + 1
-            totalCountEl.textContent = Number(totalCountEl.textContent) + 1
-            row.append(reqID, cusID, cusName, serviceType, reqDate, status, actionHolder)
-            table.appendChild(row)
-        }
-    })
-    .then(() => {
-        document.querySelectorAll('.action-approve').forEach(btn => {
-            btn.addEventListener('click', () => { adminBtnUtils.actionBtnHandler(btn) })
-        })
-        document.querySelectorAll('.action-reject').forEach(btn => {
-            btn.addEventListener('click', () => { adminBtnUtils.actionBtnHandler(btn) })
-        })
-        document.querySelectorAll('.action-view').forEach(btn => {
-            btn.addEventListener('click', () => { adminBtnUtils.viewBtnHandler(btn) })
-        })
-    })
+            if(viewBtn) {
+                viewBtn.addEventListener('click', () => {
+                    adminBtnUtils.viewBtnHandler(viewBtn)
+                });
+            }
     
-    // Load approved requests from api
-    fetchRequests("all", 'approved')
-    .then(totalRequests => {
-        for (let req of totalRequests) {
-            let row = document.createElement("div")
-            row.className = "table-row"
-            let reqID = document.createElement("p")
-            let cusID = document.createElement("p")
-            let cusName = document.createElement("p")
-            let serviceType = document.createElement("p")
-            let reqDate = document.createElement("p")
-            let status = document.createElement("p")
-            let actionHolder = document.createElement("div")
-            let viewBtn = document.createElement("button")
-
-            reqID.textContent = req.req_id
-            reqID.style.display = 'none'
-            cusID.textContent = req.cus_id;
-            cusID.style.display = 'none'
-            cusName.textContent = req.last_name + ' ' + req.first_name
-            serviceType.className = `service-type-${req.req_category}`
-            serviceType.textContent = req.req_category.charAt(0).toUpperCase() + req.req_category.slice(1)
-            reqDate.textContent = req.creation_date
-            viewBtn.textContent = `👁 View`
-            viewBtn.classList.add("action-btn", "action-view")
-            actionHolder.classList.add("table-column-action")
-
-            status.className = 'status-approved'
-            status.textContent = 'Approved'
-
-            actionHolder.append(viewBtn)
-            if (approvedCountEl) approvedCountEl.textContent = Number(approvedCountEl.textContent || 0) + 1
             totalCountEl.textContent = Number(totalCountEl.textContent) + 1
-            row.append(reqID, cusID, cusName, serviceType, reqDate, status, actionHolder)
-            table.appendChild(row)
+            approvedCountEl.textContent = Number(approvedCountEl.textContent) + 1
         }
-    })
-    .then(() => {
-        document.querySelectorAll('.action-view').forEach(btn => {
-            btn.addEventListener('click', () => { adminBtnUtils.viewBtnHandler(btn) })
-        })
-        document.querySelectorAll('.action-remove').forEach(btn => {
-            btn.addEventListener('click', () => { adminBtnUtils.removeBtnHandler(btn) })
-        })
-    })
+
+    }
+    catch(err) {
+        console.error(err)
+        alert("ERROR: Something went wrong while fetching approved requests")
+    }
+}
+
+export function syncRequests(requestCategories, refreshRate) {
+    const categories = Array.isArray(requestCategories) ? requestCategories : [requestCategories];
+    let isSyncing = false;
+
+    async function deleteExpired(category, status, today) {
+        const queryString = `category=${category}&status=${status}&date=${today}`
+        const resp = await fetch(`${apiURL}?${queryString}`, { method: "DELETE" })
+        if(!resp.ok) {
+            const data = await resp.json()
+            console.error(data)
+        }
+    }
+
+    async function runSync() {
+        if (isSyncing) return;
+        isSyncing = true;
+
+        try {
+            const today = new Date().toISOString().split('T')[0];
+            for (const category of categories) {
+                await deleteExpired(category, "pending", today);
+                await deleteExpired(category, "approved", today);
+            }
+
+            table.innerHTML = tableDefaultHTML
+            totalCountEl.textContent = "0"
+            pendingCountEl.textContent = "0"
+            approvedCountEl.textContent = "0"
+
+            for (const category of categories) {
+                await loadTypePendingRequests(category)
+                await loadTypeApprovedRequests(category)
+            }
+        }
+        catch(err) {
+            alert("Something went wrong while trying to sync requests")
+            console.error(err)
+        }
+        finally {
+            isSyncing = false;
+        }
+    }
+
+    runSync();
+    return setInterval(runSync, refreshRate);
 }

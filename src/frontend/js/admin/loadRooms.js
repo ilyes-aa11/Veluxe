@@ -63,6 +63,7 @@ async function loadAllRooms() {
         }
 
         occupancy.textContent = String(Math.fround(Number(reservedCount.textContent) * 100 / Number(totalCount.textContent))) + "%"
+        occupancy.textContent = (Number(reservedCount.textContent) * 100 / Number(totalCount.textContent)).toFixed(2) + "%"
         table.innerHTML = tableHTML 
     }
     catch(e) {

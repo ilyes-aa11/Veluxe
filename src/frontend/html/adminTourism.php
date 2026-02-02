@@ -207,7 +207,7 @@
 </body>
 <script type="module" src="../js/admin/adminButtons.js"></script>
 <script type="module">
-    import { loadTypeRequests } from "../js/admin/loadRequest.js";
-    loadTypeRequests("tourism")
+    import { syncRequests } from "../js/admin/loadRequest.js";
+    syncRequests("tourism",60*1000)
 </script>
 </html>

@@ -1,13 +1,25 @@
 <?php
 
-function handleTypeRequestGET(mysqli $conn,string $type,string $status) {
+function handleTypeRequestGET(mysqli $conn,string $type,string $status,string|null $date = null) {
     // $type in {room, dining, ...}
     try {
         $tableName = $type . (($status == "pending") ? "_req":"_app");
-        $sql = "SELECT $tableName.*, ssn , first_name , last_name, email, phone_number
-        FROM $tableName JOIN customers
-        ON $tableName.cus_id = customers.cus_id;";
-        $res = $conn->execute_query($sql);
+        $dateAttr = ($status == "pending") ? "creation_date":"approved_date";
+        if(is_null($date)) {
+            $sql = "SELECT $tableName.*, ssn , first_name , last_name, email, phone_number
+            FROM $tableName JOIN customers
+            ON $tableName.cus_id = customers.cus_id
+            ORDER BY $dateAttr DESC";
+            $res = $conn->execute_query($sql);
+        }
+        else {
+            $sql = "SELECT $tableName.*, ssn , first_name , last_name, email, phone_number
+            FROM $tableName JOIN customers
+            ON $tableName.cus_id = customers.cus_id
+            WHERE $dateAttr > ?
+            ORDER BY $dateAttr DESC";
+            $res = $conn->execute_query($sql,[$date]);
+        }
         http_response_code(200);
         echo json_encode($res->fetch_all(MYSQLI_ASSOC));
     }

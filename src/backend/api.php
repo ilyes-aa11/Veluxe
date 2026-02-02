@@ -21,8 +21,13 @@ switch ($method) {
         // for more info about how should the request be structured see ./JsonTemplates/
         $rawBody = file_get_contents("php://input");
         $body = json_decode($rawBody,true);
-
-        $customerID = getCustomerID($conn,$body["ssn"]);
+        // checking whether the body contains the customer info
+        if(!isset($body["ssn"]) || !isset($body["firstName"]) || !isset($body["lastName"]) || !isset($body["phone"]) || !isset($body["email"])) {
+            http_response_code(400);
+            echo json_encode(["error" => "Request body missing information"]);
+            exit;
+        }
+        $customerID = getCustomerID($conn,$body);
         if($customerID === null) {
             $customerID = createCustomer($conn,$body["ssn"],$body["firstName"],$body["lastName"],$body["email"],$body["phone"]);
         }
@@ -59,7 +64,7 @@ switch ($method) {
     case 'GET':
         authenticateAdmin();
         /* 
-        for requests : /api.php?category=...&status=...
+        for requests : /api.php?category=...&status=pending|approved&datetime=...|null
 
         for customers: /api.php?category=customer&id=value|null
         to get all customers dont specify a value for id
@@ -82,7 +87,7 @@ switch ($method) {
         switch ($reqCategory) {
             case 'all':
                 $reqStatus = $_GET["status"] ?? null;
-                if(!in_array($reqStatus,["pending","approved","all"],true)) {
+                if(!in_array($reqStatus,["pending","approved"],true)) {
                     http_response_code(400);
                     echo json_encode(["message" => "Invalid parameter status: '$reqStatus'"]);
                 }
@@ -98,12 +103,18 @@ switch ($method) {
             case 'tourism':
             case 'transport':
                 $reqStatus = $_GET["status"] ?? null;
-                if(!in_array($reqStatus,["pending","approved","all"],true)) {
+                $reqDate = $_GET["datetime"] ?? null;
+                if(!in_array($reqStatus,["pending","approved"],true)) {
                     http_response_code(400);
                     echo json_encode(["message" => "Invalid parameter $reqStatus"]);
                 }
+                else if($reqDate !== null && 
+                (DateTime::createFromFormat('Y-m-d H:i:s', $reqDate) == false || DateTime::createFromFormat('Y-m-d H:i:s', $reqDate)->format('Y-m-d H:i:s') !== $reqDate)) {
+                    http_response_code(400);
+                    echo json_encode(["error" => "Invalid parameter for 'datetime' $reqDate"]);
+                }
                 else {
-                    handleTypeRequestGET($conn,$reqCategory,$reqStatus);
+                    handleTypeRequestGET($conn,$reqCategory,$reqStatus,$reqDate);
                 }
                 break;
             case 'customer':
@@ -170,13 +181,15 @@ switch ($method) {
 
     case 'DELETE':
         authenticateAdmin();
-        // request url should be: ...../api.php?category=...&status=...&id=...
+        // request url should be: ...../api.php?category=...&status=...&id=...&date=...
+        // either provide id param to delete the request by id OR provide date to delete all requests that are expired
         $reqCategory = $_GET["category"] ?? null;
         $reqStatus = $_GET["status"] ?? null;
         $reqID = $_GET["id"] ?? null;
-        if ($reqCategory == null || $reqStatus == null || $reqID == null || !ctype_digit($reqID)) {
+        $reqDate = $_GET["date"] ?? null;
+        if ($reqCategory == null || $reqStatus == null) {
             http_response_code(400); // Bad Request
-            echo json_encode(['error' => 'Bad query parameters']);
+            echo json_encode(['error' => 'Bad query parameters must specify category and status']);
             exit;
         }
         $reqTypes = ["room", "dining", "spa", "gym", "conference", "tourism", "transport"];
@@ -191,7 +204,17 @@ switch ($method) {
             echo json_encode(['error' => "Invalid status parameter $reqStatus"]);
             exit;
         }
-        handlePendingRequestDELETE($conn,$reqCategory,$reqStatus,$reqID);
+        if(!is_null($reqID) && !ctype_digit($reqID)) {
+            http_response_code(400);
+            echo json_encode(['error' => "Invalid ID parameter $reqID must be either null or a positive integer"]);
+            exit;
+        }
+        if((is_null($reqID) && is_null($reqDate)) || (!is_null($reqID) && !is_null($reqDate))) {
+            http_response_code(400);
+            echo json_encode(['error' => "Invalid id/date parameter combination exaclty one must be not null"]);
+            exit;
+        }
+        handleRequestDELETE($conn,$reqCategory,$reqStatus,$reqID,$reqDate);
         break;
 
     case 'PUT':

@@ -1,7 +1,3 @@
-const approveBtn = document.getElementsByClassName("action-approve")
-const rejectBtn = document.getElementsByClassName("action-reject")
-const viewBtn = document.getElementsByClassName("action-view")
-const removeBtn = document.getElementsByClassName("action-remove")
 const popUpBtn = document.getElementsByClassName("pop-up-btn")
 const logoutBtn = document.getElementById("logout")
 const totalCount = document.getElementById("total-req")
@@ -14,20 +10,8 @@ const apiURL = "http://localhost:3000/backend/api.php"
 const logoutURL = "http://localhost:3000/backend/logout.php"
 
 // REGISTERING ALL THE BUTTON EVENTS
-for(let btn of approveBtn) {
-    btn.addEventListener('click',() => {actionBtnHandler(btn)})
-}
-for(let btn of rejectBtn) {
-    btn.addEventListener('click',() => {actionBtnHandler(btn)})
-}
-for(let btn of viewBtn) {
-    btn.addEventListener('click', () => {viewBtnHandler(btn)})
-}
 for(let btn of popUpBtn) {
     btn.addEventListener('click',popUpBtnHandler)
-}
-for(let btn of removeBtn) {
-    btn.addEventListener('click', () => {removeBtnHandler(btn)})
 }
 logoutBtn.addEventListener('click',logoutBtnHandler)
 ////////////////////
@@ -44,6 +28,8 @@ export const adminBtnUtils = {
 
 async function removeBtnHandler(btn) {
     btn.parentElement.parentElement.remove()
+    totalCount.textContent = Number(totalCount.textContent) - 1
+    rejectedCount.textContent = Number(rejectedCount.textContent) - 1
 }
 
 async function actionBtnHandler(btn) {
@@ -64,45 +50,40 @@ async function actionBtnHandler(btn) {
             })
         });
         let data = await response.json()
-        if(response.status == 200) {
-            if(data.success == true) {
+        if(response.ok) {
+            if(data.success) {
                 let rejectBtn = btn.nextElementSibling
                 statusBar.className = "status-approved"
                 statusBar.textContent = "Approved"
                 actionBar.removeChild(rejectBtn)
+                actionBar.removeChild(btn)
                 if(approvedCount) approvedCount.textContent = Number(approvedCount.textContent) + 1
 
                 if(pendingCount) pendingCount.textContent = Number(pendingCount.textContent) - 1;
-                actionBar.removeChild(btn)
-                // adding the Remove button to Action Bar
-                // let removeBtn = document.createElement("button")
-                // removeBtn.textContent = "Remove"
-                // removeBtn.classList.add("action-btn", "action-remove")
-                // removeBtn.addEventListener('click', () => {removeBtnHandler(removeBtn)})
-                actionBar.appendChild(removeBtn)
             }
             else {
-                window.alert(data.message)
+                alert(`No Available tables/rooms/cars for this request`)
             }
         }
-        else if(response.status == 400) {
-            window.alert("Something went wrong code: 400")
-            console.log(data.error)
-
-        }
-        else if(response.status == 500) {
-            window.alert("Internal server error code: 500")
-            console.log(data.error)
-            console.log(data.errorMessage)
-        }
         else {
-            window.alert(`Something went wrong with error code = ${response.status}`)
+            window.alert(`Something went wrong while approving the request with error code: ${resp.status}`)
+            console.error(data)
         }
     }
     else if(btn.classList.contains("action-reject")) {
-        let response = await fetch(`${apiURL}?category=${reqCategory}&status=pending&id=${reqID}`,{method: 'DELETE'});
+        let response = await fetch(apiURL,{
+            method: 'PUT',
+            headers: {
+                'Content-type': 'application/json'
+            },
+            body: JSON.stringify({
+                reqCategory,
+                reqID,
+                action: 'reject'
+            })
+        });
         let data = await response.json();
-        if(response.status == 200) {
+        if(response.ok) {
             let approveBtn = btn.previousElementSibling
             statusBar.className = "status-rejected"
             statusBar.textContent = "Rejected"
@@ -119,10 +100,8 @@ async function actionBtnHandler(btn) {
             actionBar.appendChild(removeBtn)
         }
         else {
-            window.alert(`Something went wrong error code: ${response.status}`)
-            console.log(data.error)
-            console.log(data.errorMessage)
-            return;
+            window.alert(`Something went wrong while rejecting the request with error code: ${response.status}`)
+            console.error(data)
         }
     }
 }
@@ -130,38 +109,181 @@ async function actionBtnHandler(btn) {
 async function viewBtnHandler(btn) {
     popUp.style.display = "flex";
     popUpShadow.style.display = "block"
+
     let requestID = btn.parentElement.parentElement.firstElementChild.textContent
     let customerID = btn.parentElement.parentElement.firstElementChild.nextElementSibling.textContent
     let requestStatus = btn.parentElement.previousElementSibling
-    let guestName = btn.parentElement.parentElement.firstElementChild.nextElementSibling.nextElementSibling.textContent
+    let customerName = btn.parentElement.parentElement.firstElementChild.nextElementSibling.nextElementSibling.textContent
     let serviceType = btn.parentElement.parentElement.firstElementChild.nextElementSibling.nextElementSibling.nextElementSibling
     let requestDate = btn.parentElement.previousElementSibling.previousElementSibling.textContent
-
+    
+    
     // getting customer info
     let response = await fetch(`${apiURL}?category=customer&id=${customerID}`)
     let data = await response.json()
     let customerEmail = data.email 
     let customerPhone = data.phone_number
+    let customerSSN = data.ssn
 
 
-    document.getElementById('req-id').textContent = requestID
-
-    let reqInfoStatus = document.getElementById('req-info').lastElementChild
-    reqInfoStatus.className = requestStatus.className
-    reqInfoStatus.textContent = requestStatus.textContent
+    popUp.innerHTML = 
+    `
+    <div style="margin-bottom: 5vh;margin-top: 3vh;">
+        <h3 style="font-size: 1.1rem;">Request Details</h3>
+        <p style="color: gray;">Detailed information about this service request</p>
+    </div>
+    <div id="req-info">
+        <div>
+            <p style="color: gray;">Request ID</p>
+            <p id="req-id">${requestID}</p>
+        </div>
+        <p class="${requestStatus.className}">${requestStatus.textContent}</p>
+    </div>
+    <div style="margin-bottom: 2vh;">Guest Information</div>
+    <div class="pop-up-grid" id="guest-info">
+        <div class="info-cell" id="guest-name">
+            <p class="info-title">Guest Name</p>
+            <p class="info-info">${customerName}</p>
+        </div>
+        <div class="info-cell" id="guest-phone">
+            <p class="info-title">Phone</p>
+            <p class="info-info">${customerPhone}</p>
+        </div>
+        <div class="info-cell" id="guest-email">
+            <p class="info-title">Email</p>
+            <p class="info-info">${customerEmail}</p>
+        </div>
+        <div class="info-cell" id="guest-ssn">
+            <p class="info-title">Social Security Number</p>
+            <p>${customerSSN}</p>
+        </div>
+    </div>
+    `
+    if(requestStatus.textContent == "Pending") {
+        switch(serviceType.textContent.toLowerCase()) {
+            case "conference":
+            case "dining":
+            case "spa":
+            case "tourism":
+            case "transport":
+                let preferredDate = btn.parentElement.nextElementSibling.nextElementSibling.textContent
+                popUp.innerHTML += 
+                `
+                <div style="margin-bottom: 2vh;">Request Details</div>
+                <div class="pop-up-grid" id="req-details">
+                    <div class="info-cell" id="req-date-time">
+                        <p class="info-title">Service Type</p>
+                        <p class="${serviceType.className}">${serviceType.textContent}</p>
+                    </div>
+                    <div class="info-cell" id="req-date-time">
+                        <p class="info-title">Created At</p>
+                        <p class="info-info">${requestDate}</p>
+                    </div>
+                    <div class="info-cell">
+                        <p class="info-title">Preferred Date</p>
+                        <p class="info-info">${preferredDate}</p>
+                    </div>
+                </div>
+                `
+                break;
+            case "room":
+            case "gym":
+                let startDate = btn.parentElement.nextElementSibling.nextElementSibling.nextElementSibling.textContent
+                let endDate = btn.parentElement.nextElementSibling.nextElementSibling.nextElementSibling.nextElementSibling.textContent
+                popUp.innerHTML += 
+                `
+                <div style="margin-bottom: 2vh;">Request Details</div>
+                <div class="pop-up-grid" id="req-details">
+                    <div class="info-cell" id="req-date-time">
+                        <p class="info-title">Service Type</p>
+                        <p class="${serviceType.className}">${serviceType.textContent}</p>
+                    </div>
+                    <div class="info-cell" id="req-date-time">
+                        <p class="info-title">Created At</p>
+                        <p class="info-info">${requestDate}</p>
+                    </div>
+                    <div class="info-cell">
+                        <p class="info-title">Start Date</p>
+                        <p class="info-info">${startDate}</p>
+                    </div>
+                    <div class="info-cell">
+                        <p class="info-title">End Date</p>
+                        <p class="info-info">${endDate}</p>
+                    </div>
+                </div>
+                `
+        }
+        let requestNotes = btn.parentElement.nextElementSibling.textContent
+        popUp.innerHTML += 
+        `<div id="special-notes">
+            <p>${requestNotes}</p>
+        </div>`
+    }
+    else {
+        switch(serviceType.textContent.toLowerCase()) {
+            case "conference":
+            case "dining":
+            case "spa":
+            case "tourism":
+            case "transport":
+                let reservationDate = btn.parentElement.nextElementSibling.textContent
+                popUp.innerHTML += 
+                `
+                <div style="margin-bottom: 2vh;">Request Details</div>
+                <div class="pop-up-grid" id="req-details">
+                    <div class="info-cell" id="req-date-time">
+                        <p class="info-title">Service Type</p>
+                        <p class="${serviceType.className}">${serviceType.textContent}</p>
+                    </div>
+                    <div class="info-cell" id="req-date-time">
+                        <p class="info-title">Approved At</p>
+                        <p class="info-info">${requestDate}</p>
+                    </div>
+                    <div class="info-cell">
+                        <p class="info-title">Reservation Date</p>
+                        <p class="info-info">${reservationDate}</p>
+                    </div>
+                </div>
+                `
+                break;
+            case "room":
+            case "gym":
+                let startDate = btn.parentElement.nextElementSibling.nextElementSibling.textContent
+                let endDate = btn.parentElement.nextElementSibling.nextElementSibling.nextElementSibling.textContent
+                popUp.innerHTML += 
+                `
+                <div style="margin-bottom: 2vh;">Request Details</div>
+                <div class="pop-up-grid" id="req-details">
+                    <div class="info-cell" id="req-date-time">
+                        <p class="info-title">Service Type</p>
+                        <p class="${serviceType.className}">${serviceType.textContent}</p>
+                    </div>
+                    <div class="info-cell" id="req-date-time">
+                        <p class="info-title">Approved At</p>
+                        <p class="info-info">${requestDate}</p>
+                    </div>
+                    <div class="info-cell">
+                        <p class="info-title">Start Date</p>
+                        <p class="info-info">${startDate}</p>
+                    </div>
+                    <div class="info-cell">
+                        <p class="info-title">End Date</p>
+                        <p class="info-info">${endDate}</p>
+                    </div>
+                </div>
+                `
+                break;
+        }
+    }
+    popUp.innerHTML += 
+    `
+    <div style="display: flex;justify-content: flex-end;gap: 5px;">
+        <button class="pop-up-btn" id="pop-up-close">Close</button>
+    </div>
+    `
     
-    let reqInfoServiceType = document.getElementById('guest-service').lastElementChild
-    reqInfoServiceType.className = serviceType.className
-    reqInfoServiceType.textContent = serviceType.textContent
 
-    let cusInfoPhone = document.getElementById('guest-phone').lastElementChild
-    cusInfoPhone.textContent = customerPhone
-    
-    let cusInfoEmail = document.getElementById('guest-email').lastElementChild
-    cusInfoEmail.textContent = customerEmail
-
-    document.getElementById('guest-name').lastElementChild.textContent = guestName
-    document.getElementById('req-date-time').lastElementChild.textContent = requestDate
+    document.getElementById('pop-up-close').onclick = popUpBtnHandler
 }
 
 function popUpBtnHandler() {

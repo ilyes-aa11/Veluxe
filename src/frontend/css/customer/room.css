@@ -283,10 +283,6 @@ select:focus {
 }
 
 @media (max-width: 968px) {
-    .nav-links {
-        display: none;
-    }
-
     .content {
         grid-template-columns: 1fr;
         padding: 32px 20px;
@@ -298,5 +294,19 @@ select:focus {
 
     .hero h1 {
         font-size: 36px;
+    }
+}
+
+@media (max-width: 768px) {
+    nav {
+        flex-direction: column;
+        padding: 1rem;
+        gap: 1rem;
+    }
+
+    .nav-links {
+        flex-wrap: wrap;
+        gap: 1rem;
+        justify-content: center;
     }
 }

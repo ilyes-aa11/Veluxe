@@ -162,11 +162,9 @@ async function viewBtnHandler(btn) {
     if(requestStatus.textContent == "Pending") {
         switch(serviceType.textContent.toLowerCase()) {
             case "conference":
-            case "dining":
             case "spa":
             case "tourism":
-            case "transport":
-                let preferredDate = btn.parentElement.nextElementSibling.nextElementSibling.textContent
+                var preferredDate = btn.parentElement.nextElementSibling.nextElementSibling.textContent
                 popUp.innerHTML += 
                 `
                 <div style="margin-bottom: 2vh;">Request Details</div>
@@ -186,10 +184,92 @@ async function viewBtnHandler(btn) {
                 </div>
                 `
                 break;
+            case "dining":
+                var preferredDate = btn.parentElement.nextElementSibling.nextElementSibling.textContent
+                let tableSize = btn.parentElement.nextElementSibling.nextElementSibling.nextElementSibling.nextElementSibling.nextElementSibling.textContent
+                popUp.innerHTML += 
+                `
+                <div style="margin-bottom: 2vh;">Request Details</div>
+                <div class="pop-up-grid" id="req-details">
+                    <div class="info-cell" id="req-date-time">
+                        <p class="info-title">Service Type</p>
+                        <p class="${serviceType.className}">${serviceType.textContent}</p>
+                    </div>
+                    <div class="info-cell" id="req-date-time">
+                        <p class="info-title">Created At</p>
+                        <p class="info-info">${requestDate}</p>
+                    </div>
+                    <div class="info-cell">
+                        <p class="info-title">Preferred Date</p>
+                        <p class="info-info">${preferredDate}</p>
+                    </div>
+                    <div class="info-cell">
+                        <p class="info-title">Table Size</p>
+                        <p class="info-info">${tableSize}</p>
+                    </div>
+                </div>
+                `
+                break;
+            case "transport":
+                var preferredDate = btn.parentElement.nextElementSibling.nextElementSibling.textContent
+                let carType = btn.parentElement.nextElementSibling.nextElementSibling.nextElementSibling.nextElementSibling.nextElementSibling.textContent
+                popUp.innerHTML += 
+                `
+                <div style="margin-bottom: 2vh;">Request Details</div>
+                <div class="pop-up-grid" id="req-details">
+                    <div class="info-cell" id="req-date-time">
+                        <p class="info-title">Service Type</p>
+                        <p class="${serviceType.className}">${serviceType.textContent}</p>
+                    </div>
+                    <div class="info-cell" id="req-date-time">
+                        <p class="info-title">Created At</p>
+                        <p class="info-info">${requestDate}</p>
+                    </div>
+                    <div class="info-cell">
+                        <p class="info-title">Preferred Date</p>
+                        <p class="info-info">${preferredDate}</p>
+                    </div>
+                    <div class="info-cell">
+                        <p class="info-title">Car Type</p>
+                        <p class="info-info">${carType}</p>
+                    </div>
+                </div>
+                `
+                break;
             case "room":
+                var startDate = btn.parentElement.nextElementSibling.nextElementSibling.nextElementSibling.textContent
+                var endDate = btn.parentElement.nextElementSibling.nextElementSibling.nextElementSibling.nextElementSibling.textContent
+                let roomType = btn.parentElement.nextElementSibling.nextElementSibling.nextElementSibling.nextElementSibling.nextElementSibling.textContent
+                popUp.innerHTML += 
+                    `
+                    <div style="margin-bottom: 2vh;">Request Details</div>
+                    <div class="pop-up-grid" id="req-details">
+                        <div class="info-cell" id="req-date-time">
+                            <p class="info-title">Service Type</p>
+                            <p class="${serviceType.className}">${serviceType.textContent}</p>
+                        </div>
+                        <div class="info-cell" id="req-date-time">
+                            <p class="info-title">Created At</p>
+                            <p class="info-info">${requestDate}</p>
+                        </div>
+                        <div class="info-cell">
+                            <p class="info-title">Start Date</p>
+                            <p class="info-info">${startDate}</p>
+                        </div>
+                        <div class="info-cell">
+                            <p class="info-title">End Date</p>
+                            <p class="info-info">${endDate}</p>
+                        </div>
+                        <div class="info-cell">
+                            <p class="info-title">Room Type</p>
+                            <p class="info-info">${roomType}</p>
+                        </div>
+                    </div>
+                    `
+                    break;
             case "gym":
-                let startDate = btn.parentElement.nextElementSibling.nextElementSibling.nextElementSibling.textContent
-                let endDate = btn.parentElement.nextElementSibling.nextElementSibling.nextElementSibling.nextElementSibling.textContent
+                var startDate = btn.parentElement.nextElementSibling.nextElementSibling.nextElementSibling.textContent
+                var endDate = btn.parentElement.nextElementSibling.nextElementSibling.nextElementSibling.nextElementSibling.textContent
                 popUp.innerHTML += 
                 `
                 <div style="margin-bottom: 2vh;">Request Details</div>
@@ -212,6 +292,7 @@ async function viewBtnHandler(btn) {
                     </div>
                 </div>
                 `
+                break;
         }
         let requestNotes = btn.parentElement.nextElementSibling.textContent
         popUp.innerHTML += 

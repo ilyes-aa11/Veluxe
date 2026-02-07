@@ -43,7 +43,7 @@ export async function loadTypePendingRequests(requestCategory,date = null) {
     try {
         let totalRequests = await fetchRequests(requestCategory, 'pending', date)
         for (let row of totalRequests) {
-            const rowHTML = `
+            let rowHTML = `
             <div class="table-row">
                 <p style="display: none;">${row.req_id}</p>
                 <p style="display: none;">${row.cus_id}</p>
@@ -60,8 +60,33 @@ export async function loadTypePendingRequests(requestCategory,date = null) {
                 <p style="display: none">${row.preferred_date ?? "null"}</p>
                 <p style="display: none">${row.start_date ?? "null"}</p>
                 <p style="display: none">${row.end_date ?? "null"}</p>
-            </div>
             `;
+            switch(requestCategory) {
+                case 'room':
+                    rowHTML += 
+                    `
+                        <p style="display: none">${row.room_type}</p>
+                    </div>
+                    `
+                    break;
+                case 'dining':
+                    rowHTML += 
+                    `
+                        <p style="display: none">${row.guest_num}</p>
+                    </div>
+                    `
+                    break;
+                case 'transport':
+                    rowHTML += 
+                    `
+                        <p style="display: none">${row.car_type}</p>
+                    </div>
+                    `
+                    break;
+                default:
+                    rowHTML += `</div>`
+                    break;
+            }
             table.insertAdjacentHTML('beforeend', rowHTML);
 
             const newRow = table.lastElementChild;

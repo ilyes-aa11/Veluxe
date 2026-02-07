@@ -11,7 +11,7 @@ async function loadAllConferenceRooms() {
             <p>Room N°</p>
             <p>Status</p>
             <p>Customer</p>
-            <p style="text-align: center;">Reservation Duration</p>
+            <p style="text-align: center;">Reservation Date</p>
         </div>`;
         let resp = await fetch(`${apiURL}?category=conferenceroom&status=available`)
         if(resp.ok) {
@@ -45,7 +45,7 @@ async function loadAllConferenceRooms() {
                     <p>${row.room_id}</p>
                     <p class="status-reserved">Reserved</p>
                     <p>${row.last_name} ${row.first_name}</p>
-                    <p style="text-align: center;">${row.start_date} To ${row.end_date}</p>
+                    <p style="text-align: center;">${row.reservation_date}</p>
                 </div>
                 `
                 tableHTML += rowHTML

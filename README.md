@@ -1,40 +1,42 @@
-Veluxe Hotel Web Application
+# 🏨 Veluxe Hotel Web Application
 
-This project is a web-based hotel management system with separate customer and admin interfaces.
+A comprehensive web-based hotel management system with separate customer and admin interfaces for seamless booking and property management.
 
-🚀 Live Demo
+## 🚀 Live Demo
 
-You can access the deployed demo using the links below:
+Access the deployed application using the links below:
 
-👤 Customer Side
+### 👤 Customer Side
+[Customer Portal](http://veluxehotel.ct.ws/frontend/html/home.html)
 
-http://veluxehotel.ct.ws/frontend/html/home.html
+### 🔐 Admin Side
+[Admin Dashboard](http://veluxehotel.ct.ws/frontend/html/admin_login.html)
 
-🔐 Admin Side
+## 🔑 Admin Credentials
 
-http://veluxehotel.ct.ws/frontend/html/admin_login.html
+| Field    | Value                  |
+|----------|------------------------|
+| Email    | veluxehotel@gmail.com  |
+| Password | admin1234              |
 
-🔑 Admin Credentials
+## 📌 Features
 
-Email: veluxehotel@gmail.com
-Password: admin1234
+- ✅ Customer booking interface for various services
+- ✅ Admin dashboard for management
+- ✅ Room management system
+- ✅ Reservation management
+- ✅ Authentication & Authorization system for admin
+- ✅ User-friendly interface
 
-📌 Features
+## 🛠️ Technologies Used
 
-Customer booking interface for various services
+### Frontend
+- HTML5
+- CSS3
+- JavaScript (Vanilla)
 
-Admin dashboard
+### Backend
+- PHP
 
-Room management
-
-Reservation management
-
-Authentication & Authorization system for admin
-
-🛠️ Technologies Used
-
-Frontend: HTML, CSS, JavaScript
-
-Backend: PHP
-
-Database: MYSQL
+### Database
+- MySQL
